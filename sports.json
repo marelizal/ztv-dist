@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-29T03:38:16.851984+00:00",
+  "generatedAt": "2026-11-29T13:10:35.957393+00:00",
   "timezone": "UTC",
   "sources": {
     "la18": "https://la18hd.su/status.json",
@@ -7,7 +7,7 @@
   },
   "la18": {
     "source": "https://la18hd.su/status.json",
-    "checkedAt": "2026-11-29T03:38:15.762481+00:00",
+    "checkedAt": "2026-11-29T13:10:34.984920+00:00",
     "ok": 59,
     "total": 59,
     "countries": {
@@ -17,7 +17,7 @@
           "name": "ESPN",
           "enabled": true,
           "sourceActive": true,
-          "resolvedUrl": "https://c2f2zq.fubo18.com:443/espn/mono.m3u8?token=d933baaca3be203f0f2f3cc46e5b1d2590f77461-ee-1795940530-1795922530",
+          "resolvedUrl": "https://dw5pdgvk.fubo18.com:443/espn/mono.m3u8?token=ce9e12c9759e29ab8fd74b85dd3383afd468eed6-bc-1795974870-1795956870",
           "check": {
             "ok": true,
             "detail": "HTTP 200 ct='application/vnd.apple.mpegurl' m3u8=sí"
@@ -29,7 +29,7 @@
           "name": "ESPN 2",
           "enabled": true,
           "sourceActive": true,
-          "resolvedUrl": "https://am91cm5leq.fubo18.com:443/espn2/mono.m3u8?token=bbd8b052f2efa65f1224ec9f62869a5503c40946-13-1795940531-1795922531",
+          "resolvedUrl": "https://am91cm5leq.fubo18.com:443/espn2/mono.m3u8?token=543cda8d8dc0a46cbaec0805c998b276f85d68a0-c0-1795974871-1795956871",
           "check": {
             "ok": true,
             "detail": "HTTP 200 ct='application/vnd.apple.mpegurl' m3u8=sí"
@@ -41,7 +41,7 @@
           "name": "ESPN 3",
           "enabled": true,
           "sourceActive": true,
-          "resolvedUrl": "https://bmf0aw9u.fubo18.com:443/espn3/mono.m3u8?token=596606af821434e065afe088d8b2c43624be9e9a-41-1795940532-1795922532",
+          "resolvedUrl": "https://a2lja3m.fubo18.com:443/espn3/mono.m3u8?token=b6c6d8db45a3043c780fde687e2b399f1bfd3650-4c-1795974872-1795956872",
           "check": {
             "ok": true,
             "detail": "HTTP 200 ct='application/vnd.apple.mpegurl' m3u8=sí"
@@ -53,7 +53,7 @@
           "name": "ESPN 4",
           "enabled": true,
           "sourceActive": true,
-          "resolvedUrl": "https://b2ZmaWNpYWw.fubo18.com:443/espn4/mono.m3u8?token=5106d81d0f60509a8ddbec400f860535b3533ea8-fa-1795940534-1795922534",
+          "resolvedUrl": "https://a2lja3m.fubo18.com:443/espn4/mono.m3u8?token=7a97606b12bdc0b44aafac794a1f165e9865ce47-57-1795974873-1795956873",
           "check": {
             "ok": true,
             "detail": "HTTP 200 ct='application/vnd.apple.mpegurl' m3u8=sí"
@@ -65,7 +65,7 @@
           "name": "ESPN 5",
           "enabled": true,
           "sourceActive": true,
-          "resolvedUrl": "https://bmf0aw9u.fubo18.com:443/espn5/mono.m3u8?token=232afab686be9cfc52811fcc01f6a3a6121b2ab8-2b-1795940535-1795922535",
+          "resolvedUrl": "https://c2f2zq.fubo18.com:443/espn5/mono.m3u8?token=322b2665b6155ab3447992a5827388472dab1d6d-56-1795974874-1795956874",
           "check": {
             "ok": true,
             "detail": "HTTP 200 ct='application/vnd.apple.mpegurl' m3u8=sí"
@@ -77,7 +77,7 @@
           "name": "ESPN 6",
           "enabled": true,
           "sourceActive": true,
-          "resolvedUrl": "https://bgvnzw5k.fubo18.com:443/espn6/mono.m3u8?token=1160c56e2bc1b876b166c0d04b5310e16adcf3bc-9b-1795940536-1795922536",
+          "resolvedUrl": "https://a2lja3m.fubo18.com:443/espn6/mono.m3u8?token=373cfd2671fe7669205a6e3e82503870e5614842-f0-1795974875-1795956875",
           "check": {
             "ok": true,
             "detail": "HTTP 200 ct='application/vnd.apple.mpegurl' m3u8=sí"
@@ -89,7 +89,7 @@
           "name": "ESPN 7",
           "enabled": true,
           "sourceActive": true,
-          "resolvedUrl": "https://ewvz.fubo18.com:443/espn7/mono.m3u8?token=93a989d0b46cb7c213b7c1364f214c589d96f7b5-8c-1795940537-1795922537",
+          "resolvedUrl": "https://bmf0aw9u.fubo18.com:443/espn7/mono.m3u8?token=8c760884961e11d86b418e825897ef4c22cd7100-6d-1795974876-1795956876",
           "check": {
             "ok": true,
             "detail": "HTTP 200 ct='application/vnd.apple.mpegurl' m3u8=sí"
@@ -101,7 +101,7 @@
           "name": "DSports",
           "enabled": true,
           "sourceActive": true,
-          "resolvedUrl": "https://a2lja3m.fubo18.com:443/dsports/mono.m3u8?token=5b3b11c7ce3689bc853091183615f4feec7c6b22-69-1795940538-1795922538",
+          "resolvedUrl": "https://ym9yzq.fubo18.com:443/dsports/mono.m3u8?token=62f041be859052e40ce3987906edd28c900fb375-14-1795974878-1795956878",
           "check": {
             "ok": true,
             "detail": "HTTP 200 ct='application/vnd.apple.mpegurl' m3u8=sí"
@@ -113,7 +113,7 @@
           "name": "DSports Plus",
           "enabled": true,
           "sourceActive": true,
-          "resolvedUrl": "https://am91cm5leq.fubo18.com:443/dsportsplus/mono.m3u8?token=d4c9340172c2cc7b1613fc91bb900f547fdb59a5-c5-1795940539-1795922539",
+          "resolvedUrl": "https://bgvnzw5k.fubo18.com:443/dsportsplus/mono.m3u8?token=d1868008660b6dac9d0e5e947918f77dad7bbdb2-15-1795974879-1795956879",
           "check": {
             "ok": true,
             "detail": "HTTP 200 ct='application/vnd.apple.mpegurl' m3u8=sí"
@@ -125,7 +125,7 @@
           "name": "ECDF LigaPro (eventos)",
           "enabled": true,
           "sourceActive": true,
-          "resolvedUrl": "https://ewvz.fubo18.com:443/ecdf_ligapro/mono.m3u8?token=7114f6da682fe67f7318254138f53e63c4c10ec4-1c-1795940541-1795922541",
+          "resolvedUrl": "https://ym9yzq.fubo18.com:443/ecdf_ligapro/mono.m3u8?token=a79a77c718241a5bf02fda084a0fbba0a48744d0-5-1795974880-1795956880",
           "check": {
             "ok": true,
             "detail": "HTTP 200 ct='application/vnd.apple.mpegurl' m3u8=sí"
@@ -139,7 +139,7 @@
           "name": "Fox Sports",
           "enabled": true,
           "sourceActive": true,
-          "resolvedUrl": "https://bmf0aw9u.fubo18.com:443/foxsports/mono.m3u8?token=e277fb914a5e1a91aa39d288a8e7c44b815be1ec-eb-1795940542-1795922542",
+          "resolvedUrl": "https://c2f2zq.fubo18.com:443/foxsports/mono.m3u8?token=3216933b750fd9a7bc6e2a3d6415d62dd6511273-3b-1795974881-1795956881",
           "check": {
             "ok": true,
             "detail": "HTTP 200 ct='application/vnd.apple.mpegurl' m3u8=sí"
@@ -151,7 +151,7 @@
           "name": "Fox Sports 2",
           "enabled": true,
           "sourceActive": true,
-          "resolvedUrl": "https://bgvnzw5k.fubo18.com:443/foxsports2/mono.m3u8?token=9372d8c304139e561ed0d9890c0b86f425cf20d5-7f-1795940543-1795922543",
+          "resolvedUrl": "https://y2fzdgxl.fubo18.com:443/foxsports2/mono.m3u8?token=22dcfc9b74a247946f2bc492f21aa27f626bbec1-c6-1795974882-1795956882",
           "check": {
             "ok": true,
             "detail": "HTTP 200 ct='application/vnd.apple.mpegurl' m3u8=sí"
@@ -163,7 +163,7 @@
           "name": "Fox Sports 3",
           "enabled": true,
           "sourceActive": true,
-          "resolvedUrl": "https://yxdlc29tzq.fubo18.com:443/foxsports3/mono.m3u8?token=d8462375bb1e50aabc94c378b950dcd55b2c05aa-c8-1795940544-1795922544",
+          "resolvedUrl": "https://bmf0aw9u.fubo18.com:443/foxsports3/mono.m3u8?token=200477e5ee58cf8be7f43a7d9cc72771e1496455-49-1795974883-1795956883",
           "check": {
             "ok": true,
             "detail": "HTTP 200 ct='application/vnd.apple.mpegurl' m3u8=sí"
@@ -175,7 +175,7 @@
           "name": "TNT Sports",
           "enabled": true,
           "sourceActive": true,
-          "resolvedUrl": "https://b2ZmaWNpYWw.fubo18.com:443/tntsports/mono.m3u8?token=447a858d258dff7b0911e3dd0d7f18187416ddfc-2e-1795940545-1795922545",
+          "resolvedUrl": "https://b2ZmaWNpYWw.fubo18.com:443/tntsports/mono.m3u8?token=30b9e3a26cd98da2470507201fcf72fa82fac90a-97-1795974884-1795956884",
           "check": {
             "ok": true,
             "detail": "HTTP 200 ct='application/vnd.apple.mpegurl' m3u8=sí"
@@ -187,7 +187,7 @@
           "name": "ESPN Premium",
           "enabled": true,
           "sourceActive": true,
-          "resolvedUrl": "https://c2f2zq.fubo18.com:443/espnpremium/mono.m3u8?token=79da50087280c645d388881a81b5df3a1ee9b593-69-1795940546-1795922546",
+          "resolvedUrl": "https://yxdlc29tzq.fubo18.com:443/espnpremium/mono.m3u8?token=4ecbebff68e83169d619b5db0871df1d61ce7edb-2f-1795974885-1795956885",
           "check": {
             "ok": true,
             "detail": "HTTP 200 ct='application/vnd.apple.mpegurl' m3u8=sí"
@@ -199,7 +199,7 @@
           "name": "TyC Sports",
           "enabled": true,
           "sourceActive": true,
-          "resolvedUrl": "https://bgvnzw5k.fubo18.com:443/tycsports/mono.m3u8?token=01e1a816524368062fa7d1f1c2b8397d8ce1942b-d3-1795940547-1795922547",
+          "resolvedUrl": "https://b2ZmaWNpYWw.fubo18.com:443/tycsports/mono.m3u8?token=ff9f77ad2e03e4c8b95c5e5e0366044588d41d65-18-1795974886-1795956886",
           "check": {
             "ok": true,
             "detail": "HTTP 200 ct='application/vnd.apple.mpegurl' m3u8=sí"
@@ -211,7 +211,7 @@
           "name": "TyC Sports Internacional (USA)",
           "enabled": true,
           "sourceActive": true,
-          "resolvedUrl": "https://bmf0aw9u.fubo18.com:443/tycinternacional/mono.m3u8?token=a5e3077de64d5396b8f0dc4f78f1f1fca859ab58-ff-1795940549-1795922549",
+          "resolvedUrl": "https://ym9yzq.fubo18.com:443/tycinternacional/mono.m3u8?token=29648c61404a64e9523116123b4ef32c46d90274-6c-1795974888-1795956888",
           "check": {
             "ok": true,
             "detail": "HTTP 200 ct='application/vnd.apple.mpegurl' m3u8=sí"
@@ -223,7 +223,7 @@
           "name": "Telefe",
           "enabled": true,
           "sourceActive": true,
-          "resolvedUrl": "https://bmf0aw9u.fubo18.com:443/telefe/mono.m3u8?token=e3ec134bf5b6c33081d30b98102b16405b611b34-89-1795940550-1795922550",
+          "resolvedUrl": "https://b2ZmaWNpYWw.fubo18.com:443/telefe/mono.m3u8?token=86b8feb72f098b02d8e69acc12490fea3a294c79-95-1795974889-1795956889",
           "check": {
             "ok": true,
             "detail": "HTTP 200 ct='application/vnd.apple.mpegurl' m3u8=sí"
@@ -237,7 +237,7 @@
           "name": "Liga1 MAX",
           "enabled": true,
           "sourceActive": true,
-          "resolvedUrl": "https://ym9yzq.fubo18.com:443/liga1max/mono.m3u8?token=d0f14a3665be7c2884acd80aeffaf31aad25d034-ff-1795940551-1795922551",
+          "resolvedUrl": "https://ewvz.fubo18.com:443/liga1max/mono.m3u8?token=7bee67062891f67b3b1c57b3359ed3c40a361b4b-40-1795974890-1795956890",
           "check": {
             "ok": true,
             "detail": "HTTP 200 ct='application/vnd.apple.mpegurl' m3u8=sí"
@@ -249,7 +249,7 @@
           "name": "Movistar Deportes",
           "enabled": true,
           "sourceActive": true,
-          "resolvedUrl": "https://bmf0aw9u.fubo18.com:443/movistar/mono.m3u8?token=d18a1c7a0c29f2abd50dad310c335c96c070c576-85-1795940552-1795922552",
+          "resolvedUrl": "https://dglvz29s.fubo18.com:443/movistar/mono.m3u8?token=5d98faef1f6c7e1190a1561dcd670dca5b16f7cc-f0-1795974891-1795956891",
           "check": {
             "ok": true,
             "detail": "HTTP 200 ct='application/vnd.apple.mpegurl' m3u8=sí"
@@ -263,7 +263,7 @@
           "name": "Win Sports Plus",
           "enabled": true,
           "sourceActive": true,
-          "resolvedUrl": "https://yxdlc29tzq.fubo18.com:443/winsportsplus/mono.m3u8?token=5155c35ca8916bec829a97cefe8ebc7e1f972cef-87-1795940553-1795922553",
+          "resolvedUrl": "https://ewvz.fubo18.com:443/winsportsplus/mono.m3u8?token=fc1d93df36201b3fd779a6a0a7935de9372edfa5-c4-1795974892-1795956892",
           "check": {
             "ok": true,
             "detail": "HTTP 200 ct='application/vnd.apple.mpegurl' m3u8=sí"
@@ -275,7 +275,7 @@
           "name": "Win Sports",
           "enabled": true,
           "sourceActive": true,
-          "resolvedUrl": "https://b2ZmaWNpYWw.fubo18.com:443/winsports/mono.m3u8?token=20b3b9bd9092741ed60ce3e094dc6381d56f8ca3-8c-1795940554-1795922554",
+          "resolvedUrl": "https://bmf0aw9u.fubo18.com:443/winsports/mono.m3u8?token=6d9551535bb2e33a68592b93fa8e015157e5b3d6-5c-1795974893-1795956893",
           "check": {
             "ok": true,
             "detail": "HTTP 200 ct='application/vnd.apple.mpegurl' m3u8=sí"
@@ -289,7 +289,7 @@
           "name": "Fox Sports",
           "enabled": true,
           "sourceActive": true,
-          "resolvedUrl": "https://am91cm5leq.fubo18.com:443/foxsportsmx/mono.m3u8?token=61e01316c4fad5fb5546e55ef6f9722bb14dff76-7e-1795940556-1795922556",
+          "resolvedUrl": "https://c2f2zq.fubo18.com:443/foxsportsmx/mono.m3u8?token=3f7ae5121677a1f0c103a46ca9c7f5cc4094031a-5d-1795974894-1795956894",
           "check": {
             "ok": true,
             "detail": "HTTP 200 ct='application/vnd.apple.mpegurl' m3u8=sí"
@@ -301,7 +301,7 @@
           "name": "Fox Sports 2",
           "enabled": true,
           "sourceActive": true,
-          "resolvedUrl": "https://dglvz29s.fubo18.com:443/foxsports2mx/mono.m3u8?token=ae8256a76d54666d09d15fc71df52cf6fe27a1fb-b5-1795940557-1795922557",
+          "resolvedUrl": "https://ym9yzq.fubo18.com:443/foxsports2mx/mono.m3u8?token=bab30e9c7a2cc1448bfc6cc72fe05fdc21c09f4c-b6-1795974895-1795956895",
           "check": {
             "ok": true,
             "detail": "HTTP 200 ct='application/vnd.apple.mpegurl' m3u8=sí"
@@ -313,7 +313,7 @@
           "name": "Fox Sports Premium",
           "enabled": true,
           "sourceActive": true,
-          "resolvedUrl": "https://a2lja3m.fubo18.com:443/foxsportspremium/mono.m3u8?token=b203a055e0c38aa8ac5754d1aaa67451d59293b1-5f-1795940558-1795922558",
+          "resolvedUrl": "https://b2ZmaWNpYWw.fubo18.com:443/foxsportspremium/mono.m3u8?token=13c40e0d7ee9a0dfb97b67eb8366fbbaa9935c0a-5d-1795974896-1795956896",
           "check": {
             "ok": true,
             "detail": "HTTP 200 ct='application/vnd.apple.mpegurl' m3u8=sí"
@@ -325,7 +325,7 @@
           "name": "TUDN",
           "enabled": true,
           "sourceActive": true,
-          "resolvedUrl": "https://ym9yzq.fubo18.com:443/tudn_mx/mono.m3u8?token=d36f75b08db2e44a59ea58528c670a72a6b02d9f-31-1795940559-1795922559",
+          "resolvedUrl": "https://ym9yzq.fubo18.com:443/tudn_mx/mono.m3u8?token=21dc3a71b10383a9f61e3047ed44e54a4b1f7348-10-1795974898-1795956898",
           "check": {
             "ok": true,
             "detail": "HTTP 200 ct='application/vnd.apple.mpegurl' m3u8=sí"
@@ -337,7 +337,7 @@
           "name": "ESPN",
           "enabled": true,
           "sourceActive": true,
-          "resolvedUrl": "https://dglvz29s.fubo18.com:443/espnmx/mono.m3u8?token=4f5db75ec2d90a7526583387430005c40f7a0107-b0-1795940560-1795922560",
+          "resolvedUrl": "https://am91cm5leq.fubo18.com:443/espnmx/mono.m3u8?token=812ba6dcd852b6fb7f62be8d7d7094a3cb9a8cb7-b3-1795974899-1795956899",
           "check": {
             "ok": true,
             "detail": "HTTP 200 ct='application/vnd.apple.mpegurl' m3u8=sí"
@@ -349,7 +349,7 @@
           "name": "ESPN 2",
           "enabled": true,
           "sourceActive": true,
-          "resolvedUrl": "https://bmf0aw9u.fubo18.com:443/espn2mx/mono.m3u8?token=24a843a8945af0917fc16fa2c06372706bf1a5eb-9f-1795940561-1795922561",
+          "resolvedUrl": "https://dw5pdgvk.fubo18.com:443/espn2mx/mono.m3u8?token=cf744ec3e9b261c33c556f18ff34ce1ab019d3c3-52-1795974900-1795956900",
           "check": {
             "ok": true,
             "detail": "HTTP 200 ct='application/vnd.apple.mpegurl' m3u8=sí"
@@ -361,7 +361,7 @@
           "name": "ESPN 3",
           "enabled": true,
           "sourceActive": true,
-          "resolvedUrl": "https://bgvnzw5k.fubo18.com:443/espn3mx/mono.m3u8?token=2755f40b8031991ed79c51d1e80d5eee19550740-a3-1795940562-1795922562",
+          "resolvedUrl": "https://y2fzdgxl.fubo18.com:443/espn3mx/mono.m3u8?token=a3355d1b719735c4dde0f8b85444fb9d3011baed-6-1795974901-1795956901",
           "check": {
             "ok": true,
             "detail": "HTTP 200 ct='application/vnd.apple.mpegurl' m3u8=sí"
@@ -373,7 +373,7 @@
           "name": "ESPN 4",
           "enabled": true,
           "sourceActive": true,
-          "resolvedUrl": "https://bmf0aw9u.fubo18.com:443/espn4mx/mono.m3u8?token=fcdccf40bf564d3cda1eb745b020c861d6c4def6-c9-1795940563-1795922563",
+          "resolvedUrl": "https://dglvz29s.fubo18.com:443/espn4mx/mono.m3u8?token=765beead570bd782a948cbf77758422bd04e3df2-b7-1795974902-1795956902",
           "check": {
             "ok": true,
             "detail": "HTTP 200 ct='application/vnd.apple.mpegurl' m3u8=sí"
@@ -385,7 +385,7 @@
           "name": "Azteca 7",
           "enabled": true,
           "sourceActive": true,
-          "resolvedUrl": "https://ym9yzq.fubo18.com:443/azteca7/mono.m3u8?token=2cb392ab64b962b6ade57ef87502ec4e8b5748c7-9f-1795940564-1795922564",
+          "resolvedUrl": "https://dw5pdgvk.fubo18.com:443/azteca7/mono.m3u8?token=c1e7cde607c827a70f1bcd911e33c35024547ed8-c3-1795974903-1795956903",
           "check": {
             "ok": true,
             "detail": "HTTP 200 ct='application/vnd.apple.mpegurl' m3u8=sí"
@@ -397,7 +397,7 @@
           "name": "Canal 5",
           "enabled": true,
           "sourceActive": true,
-          "resolvedUrl": "https://ym9yzq.fubo18.com:443/canal5/mono.m3u8?token=0613b31a221df66ac477599928683b0c6807914a-2c-1795940565-1795922565",
+          "resolvedUrl": "https://ym9yzq.fubo18.com:443/canal5/mono.m3u8?token=286ce1e4fc6a819cd5a9745b22ef66e8be682747-ef-1795974904-1795956904",
           "check": {
             "ok": true,
             "detail": "HTTP 200 ct='application/vnd.apple.mpegurl' m3u8=sí"
@@ -409,7 +409,7 @@
           "name": "Azteca Deportes",
           "enabled": true,
           "sourceActive": true,
-          "resolvedUrl": "https://bmf0aw9u.fubo18.com:443/azteca_deportes/mono.m3u8?token=e4aa93378b0683838d1829384464b7513ecac329-b2-1795940566-1795922566",
+          "resolvedUrl": "https://ym9yzq.fubo18.com:443/azteca_deportes/mono.m3u8?token=b71c1bcf4395ad5d81ac0ad9a3032186e1322cfd-4d-1795974905-1795956905",
           "check": {
             "ok": true,
             "detail": "HTTP 200 ct='application/vnd.apple.mpegurl' m3u8=sí"
@@ -423,7 +423,7 @@
           "name": "Fox Deportes",
           "enabled": true,
           "sourceActive": true,
-          "resolvedUrl": "https://am91cm5leq.fubo18.com:443/foxdeportes/mono.m3u8?token=aaf2df2fe5a16afe90154f397f9ab41e2cba78dc-bc-1795940567-1795922567",
+          "resolvedUrl": "https://b2ZmaWNpYWw.fubo18.com:443/foxdeportes/mono.m3u8?token=b74fd38a9ee3b2c7aacbfd23cb8fd48887885571-b8-1795974906-1795956906",
           "check": {
             "ok": true,
             "detail": "HTTP 200 ct='application/vnd.apple.mpegurl' m3u8=sí"
@@ -435,7 +435,7 @@
           "name": "ESPN Deportes",
           "enabled": true,
           "sourceActive": true,
-          "resolvedUrl": "https://bgvnzw5k.fubo18.com:443/espndeportes/mono.m3u8?token=b61e4524b9fc911d2ac8cf7506b5a86eb33cdcfa-ce-1795940568-1795922568",
+          "resolvedUrl": "https://dw5pdgvk.fubo18.com:443/espndeportes/mono.m3u8?token=2b9ae945b6349444abdd478ce8b20a2e6d8f4268-ec-1795974907-1795956907",
           "check": {
             "ok": true,
             "detail": "HTTP 200 ct='application/vnd.apple.mpegurl' m3u8=sí"
@@ -447,7 +447,7 @@
           "name": "TUDN",
           "enabled": true,
           "sourceActive": true,
-          "resolvedUrl": "https://c2f2zq.fubo18.com:443/tudn/mono.m3u8?token=511094693f4114544a2beb63212508078958e8c0-b2-1795940569-1795922569",
+          "resolvedUrl": "https://ym9yzq.fubo18.com:443/tudn/mono.m3u8?token=c2646a783105c8e1c6ddc247f4af32c5e1a941e5-47-1795974909-1795956909",
           "check": {
             "ok": true,
             "detail": "HTTP 200 ct='application/vnd.apple.mpegurl' m3u8=sí"
@@ -459,7 +459,7 @@
           "name": "Univisión",
           "enabled": true,
           "sourceActive": true,
-          "resolvedUrl": "https://c2f2zq.fubo18.com:443/univision/mono.m3u8?token=40428464104cecc0359cb2b1437368c74fd59a65-62-1795940570-1795922570",
+          "resolvedUrl": "https://am91cm5leq.fubo18.com:443/univision/mono.m3u8?token=dd790a65c59bbb3f37a8aa0bbf07c2d7209c6b3e-69-1795974910-1795956910",
           "check": {
             "ok": true,
             "detail": "HTTP 200 ct='application/vnd.apple.mpegurl' m3u8=sí"
@@ -471,7 +471,7 @@
           "name": "Fox Sports 1",
           "enabled": true,
           "sourceActive": true,
-          "resolvedUrl": "https://am91cm5leq.fubo18.com:443/foxsports1_usa/mono.m3u8?token=a0cd60f1bc17727cebeeeef86ad08d6eaaa1a41b-7c-1795940571-1795922571",
+          "resolvedUrl": "https://dw5pdgvk.fubo18.com:443/foxsports1_usa/mono.m3u8?token=1fe337bcffb9da6dab9388e7756d870064d3c2fd-6d-1795974911-1795956911",
           "check": {
             "ok": true,
             "detail": "HTTP 200 ct='application/vnd.apple.mpegurl' m3u8=sí"
@@ -483,7 +483,7 @@
           "name": "Fox Sports 2",
           "enabled": true,
           "sourceActive": true,
-          "resolvedUrl": "https://bgvnzw5k.fubo18.com:443/foxsports2_usa/mono.m3u8?token=1eb0120e2ccf83ac0852e49c811ed83b14b647df-57-1795940573-1795922573",
+          "resolvedUrl": "https://y2fzdgxl.fubo18.com:443/foxsports2_usa/mono.m3u8?token=fca2656e462d3e6c7494580bb716b6d1b63a99a1-f1-1795974912-1795956912",
           "check": {
             "ok": true,
             "detail": "HTTP 200 ct='application/vnd.apple.mpegurl' m3u8=sí"
@@ -495,7 +495,7 @@
           "name": "Universo",
           "enabled": true,
           "sourceActive": true,
-          "resolvedUrl": "https://ewvz.fubo18.com:443/universo/mono.m3u8?token=d104c26a9a14c2e0f84607f696df23e680bf6722-6f-1795940574-1795922574",
+          "resolvedUrl": "https://b2ZmaWNpYWw.fubo18.com:443/universo/mono.m3u8?token=7687d33e0da6845bd70ea631beecae5f0bc78884-6b-1795974913-1795956913",
           "check": {
             "ok": true,
             "detail": "HTTP 200 ct='application/vnd.apple.mpegurl' m3u8=sí"
@@ -507,7 +507,7 @@
           "name": "BeIN Sports Español",
           "enabled": true,
           "sourceActive": true,
-          "resolvedUrl": "https://c2f2zq.fubo18.com:443/beinsportes/mono.m3u8?token=63d75dd706509339185f9879dd089a6913aaa40f-9c-1795940575-1795922575",
+          "resolvedUrl": "https://yxdlc29tzq.fubo18.com:443/beinsportes/mono.m3u8?token=ea40cb6b5ed1f5f18064514f5cf897cf54218cd5-91-1795974914-1795956914",
           "check": {
             "ok": true,
             "detail": "HTTP 200 ct='application/vnd.apple.mpegurl' m3u8=sí"
@@ -519,7 +519,7 @@
           "name": "Unimás",
           "enabled": true,
           "sourceActive": true,
-          "resolvedUrl": "https://a2lja3m.fubo18.com:443/unimas/mono.m3u8?token=38f43ed13dd6a5d32653e38bfd963f8c2e40372e-a1-1795940576-1795922576",
+          "resolvedUrl": "https://am91cm5leq.fubo18.com:443/unimas/mono.m3u8?token=4d2515dd9b3d7538501acac5a07b19acc2dac8de-15-1795974915-1795956915",
           "check": {
             "ok": true,
             "detail": "HTTP 200 ct='application/vnd.apple.mpegurl' m3u8=sí"
@@ -531,7 +531,7 @@
           "name": "BeIN Sports Xtra Español",
           "enabled": true,
           "sourceActive": true,
-          "resolvedUrl": "https://dw5pdgvk.fubo18.com:443/beinsport_xtra_espanol/mono.m3u8?token=e6e649ec301a6c8400db7bfd36b5ffde387a6036-9c-1795940577-1795922577",
+          "resolvedUrl": "https://ym9yzq.fubo18.com:443/beinsport_xtra_espanol/mono.m3u8?token=7c77a3925138941320221a9c7aaabb80d037d056-ba-1795974916-1795956916",
           "check": {
             "ok": true,
             "detail": "HTTP 200 ct='application/vnd.apple.mpegurl' m3u8=sí"
@@ -543,7 +543,7 @@
           "name": "ESPN",
           "enabled": true,
           "sourceActive": true,
-          "resolvedUrl": "https://am91cm5leq.fubo18.com:443/espn_usa/mono.m3u8?token=a075f8629c853ec6113bf0ad6cba2725f91b7340-39-1795940578-1795922578",
+          "resolvedUrl": "https://b2ZmaWNpYWw.fubo18.com:443/espn_usa/mono.m3u8?token=e6a63441e0dab7205eb28bd656902b741fe47926-a8-1795974917-1795956917",
           "check": {
             "ok": true,
             "detail": "HTTP 200 ct='application/vnd.apple.mpegurl' m3u8=sí"
@@ -555,7 +555,7 @@
           "name": "USAnetwork",
           "enabled": true,
           "sourceActive": true,
-          "resolvedUrl": "https://ym9yzq.fubo18.com:443/usanetwork/mono.m3u8?token=d0341f382f58d889e1d573a26866f41195a3319e-35-1795940579-1795922579",
+          "resolvedUrl": "https://b2ZmaWNpYWw.fubo18.com:443/usanetwork/mono.m3u8?token=a497d46e08da6d347272a2b9ac484484d46a0cad-16-1795974918-1795956918",
           "check": {
             "ok": true,
             "detail": "HTTP 200 ct='application/vnd.apple.mpegurl' m3u8=sí"
@@ -567,7 +567,7 @@
           "name": "Telemundo",
           "enabled": true,
           "sourceActive": true,
-          "resolvedUrl": "https://a2lja3m.fubo18.com:443/telemundo/mono.m3u8?token=714a9578ec0620c7cbedfbb134577650fe91f135-9b-1795940580-1795922580",
+          "resolvedUrl": "https://am91cm5leq.fubo18.com:443/telemundo/mono.m3u8?token=a169f98bf42fc2d8307f0a079d8c4bcd5260be73-50-1795974920-1795956920",
           "check": {
             "ok": true,
             "detail": "HTTP 200 ct='application/vnd.apple.mpegurl' m3u8=sí"
@@ -581,7 +581,7 @@
           "name": "Premiere 1",
           "enabled": true,
           "sourceActive": true,
-          "resolvedUrl": "https://a2lja3m.fubo18.com:443/premiere1/mono.m3u8?token=d81b794e2c56e6a224c4406eb45d489dfe593244-74-1795940581-1795922581",
+          "resolvedUrl": "https://am91cm5leq.fubo18.com:443/premiere1/mono.m3u8?token=4a816f5039a8b2a409798ae7530b3ff8058c362a-be-1795974921-1795956921",
           "check": {
             "ok": true,
             "detail": "HTTP 200 ct='application/vnd.apple.mpegurl' m3u8=sí"
@@ -593,7 +593,7 @@
           "name": "Premiere 2",
           "enabled": true,
           "sourceActive": true,
-          "resolvedUrl": "https://y2fzdgxl.fubo18.com:443/premiere2/mono.m3u8?token=3dae2c63934c8612969cac231eb5c31b9c0196be-e8-1795940582-1795922582",
+          "resolvedUrl": "https://y2fzdgxl.fubo18.com:443/premiere2/mono.m3u8?token=18bd5dd1f5ecc6b25382a3a79f19f38b9f96b7d7-96-1795974922-1795956922",
           "check": {
             "ok": true,
             "detail": "HTTP 200 ct='application/vnd.apple.mpegurl' m3u8=sí"
@@ -605,7 +605,7 @@
           "name": "Premiere 3",
           "enabled": true,
           "sourceActive": true,
-          "resolvedUrl": "https://a2lja3m.fubo18.com:443/premiere3/mono.m3u8?token=fb170fc13a31a140cdf81d4ce4f4e3901aeea9d3-c7-1795940583-1795922583",
+          "resolvedUrl": "https://am91cm5leq.fubo18.com:443/premiere3/mono.m3u8?token=f389963dbb16f276eefe23d0992eb50309463f0b-9a-1795974923-1795956923",
           "check": {
             "ok": true,
             "detail": "HTTP 200 ct='application/vnd.apple.mpegurl' m3u8=sí"
@@ -617,7 +617,7 @@
           "name": "Premiere 4",
           "enabled": true,
           "sourceActive": true,
-          "resolvedUrl": "https://ewvz.fubo18.com:443/premiere4/mono.m3u8?token=4b2293737274d808eefb9db4de62d41c9e1cf60b-cd-1795940584-1795922584",
+          "resolvedUrl": "https://bgvnzw5k.fubo18.com:443/premiere4/mono.m3u8?token=e186ac7dea89eb273b71169e47b72b01cdd97c32-80-1795974924-1795956924",
           "check": {
             "ok": true,
             "detail": "HTTP 200 ct='application/vnd.apple.mpegurl' m3u8=sí"
@@ -629,7 +629,7 @@
           "name": "Premiere 5",
           "enabled": true,
           "sourceActive": true,
-          "resolvedUrl": "https://b2ZmaWNpYWw.fubo18.com:443/premiere5/mono.m3u8?token=8c0a2a192098507877a69119cbef666b04510e31-d8-1795940586-1795922586",
+          "resolvedUrl": "https://c2f2zq.fubo18.com:443/premiere5/mono.m3u8?token=12dcad682087635550912e28c9d978e6ada71a43-4e-1795974925-1795956925",
           "check": {
             "ok": true,
             "detail": "HTTP 200 ct='application/vnd.apple.mpegurl' m3u8=sí"
@@ -641,7 +641,7 @@
           "name": "Premiere 6",
           "enabled": true,
           "sourceActive": true,
-          "resolvedUrl": "https://y2fzdgxl.fubo18.com:443/premiere6/mono.m3u8?token=01286a34b179cee436b7bc093fe20f7161467fbd-33-1795940587-1795922587",
+          "resolvedUrl": "https://ewvz.fubo18.com:443/premiere6/mono.m3u8?token=70af4d72923151c0d6e7f67d3d9f6ac30b443b24-26-1795974926-1795956926",
           "check": {
             "ok": true,
             "detail": "HTTP 200 ct='application/vnd.apple.mpegurl' m3u8=sí"
@@ -653,7 +653,7 @@
           "name": "Premiere 7",
           "enabled": true,
           "sourceActive": true,
-          "resolvedUrl": "https://b2ZmaWNpYWw.fubo18.com:443/premiere7/mono.m3u8?token=23b273a1cb4421872835d1f87ca82ef24b751d40-bb-1795940588-1795922588",
+          "resolvedUrl": "https://dglvz29s.fubo18.com:443/premiere7/mono.m3u8?token=b6f8ff1ba18893e1b367bba8d3bddeef4fb8d969-c9-1795974927-1795956927",
           "check": {
             "ok": true,
             "detail": "HTTP 200 ct='application/vnd.apple.mpegurl' m3u8=sí"
@@ -665,7 +665,7 @@
           "name": "Sportv",
           "enabled": true,
           "sourceActive": true,
-          "resolvedUrl": "https://c2f2zq.fubo18.com:443/sportv/mono.m3u8?token=20c5b018014bd7d9e58f873d2943f9f3692e9de5-20-1795940589-1795922589",
+          "resolvedUrl": "https://bmf0aw9u.fubo18.com:443/sportv/mono.m3u8?token=616de8ffce7924db919d52af858ea311dc010047-3b-1795974928-1795956928",
           "check": {
             "ok": true,
             "detail": "HTTP 200 ct='application/vnd.apple.mpegurl' m3u8=sí"
@@ -677,7 +677,7 @@
           "name": "Sportv 2",
           "enabled": true,
           "sourceActive": true,
-          "resolvedUrl": "https://c2f2zq.fubo18.com:443/sportv2/mono.m3u8?token=b06a03eeab17d93dacfa8f5d84547be35eb92870-e3-1795940590-1795922590",
+          "resolvedUrl": "https://dglvz29s.fubo18.com:443/sportv2/mono.m3u8?token=7af21399ebc420cfabfdaff2d2a082c01b9cd10c-14-1795974929-1795956929",
           "check": {
             "ok": true,
             "detail": "HTTP 200 ct='application/vnd.apple.mpegurl' m3u8=sí"
@@ -689,7 +689,7 @@
           "name": "Sportv 3",
           "enabled": true,
           "sourceActive": true,
-          "resolvedUrl": "https://am91cm5leq.fubo18.com:443/sportv3/mono.m3u8?token=cb2a2340888e3a36fb9061237551c60a5f50813e-95-1795940591-1795922591",
+          "resolvedUrl": "https://dw5pdgvk.fubo18.com:443/sportv3/mono.m3u8?token=4733efaf1dc08bf6a8f4f969ffc3e32052c5d93b-a9-1795974931-1795956931",
           "check": {
             "ok": true,
             "detail": "HTTP 200 ct='application/vnd.apple.mpegurl' m3u8=sí"
@@ -703,7 +703,7 @@
           "name": "ESPN 1 NL",
           "enabled": true,
           "sourceActive": true,
-          "resolvedUrl": "https://ewvz.fubo18.com:443/espn1_nl/mono.m3u8?token=cf8cedf9be2d1cc36688e902cae35fc99c6df356-bd-1795940592-1795922592",
+          "resolvedUrl": "https://bmf0aw9u.fubo18.com:443/espn1_nl/mono.m3u8?token=a96f0a610a663cb43000364581b29a51f5a01383-a9-1795974932-1795956932",
           "check": {
             "ok": true,
             "detail": "HTTP 200 ct='application/vnd.apple.mpegurl' m3u8=sí"
@@ -715,7 +715,7 @@
           "name": "ESPN 2 NL",
           "enabled": true,
           "sourceActive": true,
-          "resolvedUrl": "https://c2f2zq.fubo18.com:443/espn2_nl/mono.m3u8?token=1df7d6ddeea29360b83c4b6145383025b8641267-c-1795940594-1795922594",
+          "resolvedUrl": "https://b2ZmaWNpYWw.fubo18.com:443/espn2_nl/mono.m3u8?token=441fd776e5632dabe45577a635fc182c8a4127e1-32-1795974933-1795956933",
           "check": {
             "ok": true,
             "detail": "HTTP 200 ct='application/vnd.apple.mpegurl' m3u8=sí"
@@ -727,7 +727,7 @@
           "name": "ESPN 3 NL",
           "enabled": true,
           "sourceActive": true,
-          "resolvedUrl": "https://bgvnzw5k.fubo18.com:443/espn3_nl/mono.m3u8?token=76c4a3898f904322b7ee1ef008fa50a36222a2ce-d5-1795940595-1795922595",
+          "resolvedUrl": "https://am91cm5leq.fubo18.com:443/espn3_nl/mono.m3u8?token=22b2c63af66457aa5c9c5d4fcf8ace341839ea1d-31-1795974934-1795956934",
           "check": {
             "ok": true,
             "detail": "HTTP 200 ct='application/vnd.apple.mpegurl' m3u8=sí"
@@ -739,27 +739,169 @@
   },
   "tvlibre": {
     "source": "https://tvlibre.st/agenda/",
-    "fetchedAt": "2026-11-29T03:38:16.851958+00:00",
-    "date": "Agenda - Sábado 28 de Noviembre de 2026",
-    "count": 10,
+    "fetchedAt": "2026-11-29T13:10:35.957374+00:00",
+    "date": "Agenda - Domingo 29 de Noviembre de 2026",
+    "count": 47,
     "events": [
       {
-        "category": "AR",
-        "title": "Liga Profesional: Vélez Sarsfield vs. Independiente",
-        "time": "20:00",
+        "category": "IT",
+        "title": "Serie A: Udinese vs. Fiorentina",
+        "time": "08:30",
         "options": [
           {
-            "name": "TNT Sports Premium",
+            "name": "Disney+",
             "quality": "Calidad 720p",
-            "href": "https://tvlibre.st/en-vivo/tnt-sports/",
+            "href": "https://tvlibre.st/eventos/?r=aHR0cHM6Ly9zdHJlYW10cDk5YS5zYnMvZ2xvYmFsMS5waHA/c3RyZWFtPWVzcG5teA==",
+            "url": "https://streamtp99a.sbs/global1.php?stream=espnmx"
+          }
+        ]
+      },
+      {
+        "category": "ENG",
+        "title": "Premier League: Everton vs. Liverpool",
+        "time": "09:00",
+        "options": [
+          {
+            "name": "ESPN 1",
+            "quality": "Calidad 720p",
+            "href": "https://tvlibre.st/en-vivo/espn/",
             "url": null
           },
           {
-            "name": "ESPN 2",
+            "name": "Disney+",
             "quality": "Calidad 720p",
-            "href": "https://tvlibre.st/eventos/?r=aHR0cHM6Ly9zdHJlYW10cDk5YS5zYnMvZ2xvYmFsMS5waHA/c3RyZWFtPWVzcG4y",
-            "url": "https://streamtp99a.sbs/global1.php?stream=espn2"
+            "href": "https://tvlibre.st/eventos/?r=aHR0cHM6Ly9zdHJlYW10cDk5YS5zYnMvZ2xvYmFsMS5waHA/c3RyZWFtPWRpc25leTI=",
+            "url": "https://streamtp99a.sbs/global1.php?stream=disney2"
+          }
+        ]
+      },
+      {
+        "category": "ENG",
+        "title": "Championship: Swansea City vs. Cardiff City",
+        "time": "09:00",
+        "options": [
+          {
+            "name": "FOX Sports 3",
+            "quality": "Calidad 720p",
+            "href": "https://tvlibre.st/en-vivo/fox-sports-3/",
+            "url": null
+          }
+        ]
+      },
+      {
+        "category": "ALE",
+        "title": "Bundesliga 2: Eintracht Braunschweig vs. Wolfsburg",
+        "time": "09:30",
+        "options": [
+          {
+            "name": "FOX Sports 1",
+            "quality": "Calidad 720p",
+            "href": "https://tvlibre.st/en-vivo/fox-sports/",
+            "url": null
+          }
+        ]
+      },
+      {
+        "category": "ES",
+        "title": "LaLiga: Valencia vs. Osasuna",
+        "time": "10:00",
+        "options": [
+          {
+            "name": "DSports",
+            "quality": "Calidad 720p",
+            "href": "https://tvlibre.st/eventos/?r=aHR0cHM6Ly9zdHJlYW10cDk5YS5zYnMvcmV0dXJuL2RzcG9ydHMtZnVsbEhELXJlY29tZW5kYWRvLmh0bWw=",
+            "url": "https://streamtp99a.sbs/return/dsports-fullHD-recomendado.html"
           },
+          {
+            "name": "DSports",
+            "quality": "Calidad 720p",
+            "href": "https://tvlibre.st/en-vivo/dsports/",
+            "url": null
+          }
+        ]
+      },
+      {
+        "category": "IT",
+        "title": "Serie A: Sassuolo vs. Napoli",
+        "time": "11:00",
+        "options": [
+          {
+            "name": "Disney+",
+            "quality": "Calidad 720p",
+            "href": "https://tvlibre.st/eventos/?r=aHR0cHM6Ly9zdHJlYW10cDk5YS5zYnMvZ2xvYmFsMS5waHA/c3RyZWFtPWRpc25leTU=",
+            "url": "https://streamtp99a.sbs/global1.php?stream=disney5"
+          }
+        ]
+      },
+      {
+        "category": "FRA",
+        "title": "Ligue 1: Auxerre vs. Olympique Marseille",
+        "time": "11:00",
+        "options": [
+          {
+            "name": "Disney+",
+            "quality": "Calidad 720p",
+            "href": "https://tvlibre.st/eventos/?r=aHR0cHM6Ly9zdHJlYW10cDk5YS5zYnMvZ2xvYmFsMS5waHA/c3RyZWFtPWRpc25leTY=",
+            "url": "https://streamtp99a.sbs/global1.php?stream=disney6"
+          }
+        ]
+      },
+      {
+        "category": "ENG",
+        "title": "Premier League: Fulham vs. AFC Bournemouth",
+        "time": "11:05",
+        "options": [
+          {
+            "name": "Disney+",
+            "quality": "Calidad 720p",
+            "href": "https://tvlibre.st/eventos/?r=aHR0cHM6Ly9zdHJlYW10cDk5YS5zYnMvZ2xvYmFsMS5waHA/c3RyZWFtPWRpc25leTk=",
+            "url": "https://streamtp99a.sbs/global1.php?stream=disney9"
+          }
+        ]
+      },
+      {
+        "category": "ENG",
+        "title": "Premier League: Crystal Palace vs. Hull City",
+        "time": "11:05",
+        "options": [
+          {
+            "name": "ESPN 1",
+            "quality": "Calidad 720p",
+            "href": "https://tvlibre.st/en-vivo/espn/",
+            "url": null
+          },
+          {
+            "name": "Disney+",
+            "quality": "Calidad 720p",
+            "href": "https://tvlibre.st/eventos/?r=aHR0cHM6Ly9zdHJlYW10cDk5YS5zYnMvZ2xvYmFsMS5waHA/c3RyZWFtPWRpc25leTc=",
+            "url": "https://streamtp99a.sbs/global1.php?stream=disney7"
+          }
+        ]
+      },
+      {
+        "category": "ENG",
+        "title": "Premier League: Brighton & Hove Albion vs. Newcastle United",
+        "time": "11:05",
+        "options": [
+          {
+            "name": "Disney+",
+            "quality": "Calidad 720p",
+            "href": "https://tvlibre.st/eventos/?r=aHR0cHM6Ly9zdHJlYW10cDk5YS5zYnMvZ2xvYmFsMS5waHA/c3RyZWFtPWRpc25leTEw",
+            "url": "https://streamtp99a.sbs/global1.php?stream=disney10"
+          },
+          {
+            "name": "MAX",
+            "quality": "Calidad 720p",
+            "href": "https://tvlibre.st/eventos/?r=aHR0cHM6Ly9zdHJlYW10cDk5YS5zYnMvZ2xvYmFsMS5waHA/c3RyZWFtPW1heDI=",
+            "url": "https://streamtp99a.sbs/global1.php?stream=max2"
+          }
+        ]
+      },
+      {
+        "category": "ENG",
+        "title": "Premier League: Sunderland vs. Tottenham Hotspur",
+        "time": "11:05",
+        "options": [
           {
             "name": "Disney+",
             "quality": "Calidad 720p",
@@ -769,9 +911,384 @@
         ]
       },
       {
+        "category": "ALE",
+        "title": "Bundesliga: Freiburg vs. RB Leipzig",
+        "time": "11:30",
+        "options": [
+          {
+            "name": "Disney+",
+            "quality": "Calidad 720p",
+            "href": "https://tvlibre.st/eventos/?r=aHR0cHM6Ly9zdHJlYW10cDk5YS5zYnMvZ2xvYmFsMS5waHA/c3RyZWFtPWRpc25leTEx",
+            "url": "https://streamtp99a.sbs/global1.php?stream=disney11"
+          }
+        ]
+      },
+      {
+        "category": "ES",
+        "title": "LaLiga: Deportivo La Coruña vs. Barcelona",
+        "time": "12:15",
+        "options": [
+          {
+            "name": "DSports",
+            "quality": "Calidad 720p",
+            "href": "https://tvlibre.st/eventos/?r=aHR0cHM6Ly9zdHJlYW10cDk5YS5zYnMvcmV0dXJuL2RzcG9ydHMtZnVsbEhELXJlY29tZW5kYWRvLmh0bWw=",
+            "url": "https://streamtp99a.sbs/return/dsports-fullHD-recomendado.html"
+          },
+          {
+            "name": "DSports",
+            "quality": "Calidad 720p",
+            "href": "https://tvlibre.st/en-vivo/dsports/",
+            "url": null
+          },
+          {
+            "name": "ESPN+",
+            "quality": "Calidad 720p",
+            "href": "https://tvlibre.st/eventos/?r=aHR0cHM6Ly9zdHJlYW10cDk5YS5zYnMvZ2xvYmFsMS5waHA/c3RyZWFtPWVzcG5wbHVzMg==",
+            "url": "https://streamtp99a.sbs/global1.php?stream=espnplus2"
+          }
+        ]
+      },
+      {
+        "category": "TUR",
+        "title": "Super Lig: Fenerbahçe vs. BB Erzurumspor",
+        "time": "13:00",
+        "options": [
+          {
+            "name": "ESPN 5",
+            "quality": "Calidad 720p",
+            "href": "https://tvlibre.st/en-vivo/espn-5/",
+            "url": null
+          },
+          {
+            "name": "Disney+",
+            "quality": "Calidad 720p",
+            "href": "https://tvlibre.st/eventos/?r=aHR0cHM6Ly9zdHJlYW10cDk5YS5zYnMvZ2xvYmFsMS5waHA/c3RyZWFtPWRpc25leTEz",
+            "url": "https://streamtp99a.sbs/global1.php?stream=disney13"
+          }
+        ]
+      },
+      {
+        "category": "F1",
+        "title": "Fórmula 1: GP Qatar - Carrera",
+        "time": "13:00",
+        "options": [
+          {
+            "name": "FOX Sports 1",
+            "quality": "Calidad 720p",
+            "href": "https://tvlibre.st/en-vivo/fox-sports/",
+            "url": null
+          },
+          {
+            "name": "Disney+",
+            "quality": "Calidad 720p",
+            "href": "https://tvlibre.st/eventos/?r=aHR0cHM6Ly9zdHJlYW14aGQxLmNvbS9saXZlMS5waHA/c3RyZWFtPWRpc25leTE2",
+            "url": "https://streamxhd1.com/live1.php?stream=disney16"
+          },
+          {
+            "name": "Disney+ 2",
+            "quality": "Calidad 720p",
+            "href": "https://tvlibre.st/eventos/?r=aHR0cHM6Ly9zdHJlYW10cDk5YS5zYnMvZ2xvYmFsMS5waHA/c3RyZWFtPWRpc25leTE0",
+            "url": "https://streamtp99a.sbs/global1.php?stream=disney14"
+          },
+          {
+            "name": "DAZN F1",
+            "quality": "Calidad 720p",
+            "href": "https://tvlibre.st/eventos/?r=aHR0cHM6Ly9zdHJlYW14aGQuc2JzL2xpdmUxLnBocD9zdHJlYW09ZGF6bmYx",
+            "url": "https://streamxhd.sbs/live1.php?stream=daznf1"
+          }
+        ]
+      },
+      {
+        "category": "F1",
+        "title": "Fórmula 1: GP Qatar - Carrera | On Board Colapinto",
+        "time": "13:00",
+        "options": [
+          {
+            "name": "Disney+",
+            "quality": "Calidad 720p",
+            "href": "https://tvlibre.st/eventos/?r=aHR0cHM6Ly9zdHJlYW14aGQxLmNvbS9saXZlMS5waHA/c3RyZWFtPWRpc25leTE5",
+            "url": "https://streamxhd1.com/live1.php?stream=disney19"
+          }
+        ]
+      },
+      {
+        "category": "F1",
+        "title": "Fórmula 1: GP Qatar - Carrera | On Board Leclerc",
+        "time": "13:00",
+        "options": [
+          {
+            "name": "Disney+",
+            "quality": "Calidad 720p",
+            "href": "https://tvlibre.st/eventos/?r=aHR0cHM6Ly9zdHJlYW14aGQxLmNvbS9saXZlMS5waHA/c3RyZWFtPWRpc25leTIw",
+            "url": "https://streamxhd1.com/live1.php?stream=disney20"
+          }
+        ]
+      },
+      {
+        "category": "F1",
+        "title": "Fórmula 1: GP Qatar - Carrera | ESPN Race Hub",
+        "time": "13:00",
+        "options": [
+          {
+            "name": "Disney+",
+            "quality": "Calidad 720p",
+            "href": "https://tvlibre.st/eventos/?r=aHR0cHM6Ly9zdHJlYW14aGQxLmNvbS9saXZlMS5waHA/c3RyZWFtPWRpc25leTE3",
+            "url": "https://streamxhd1.com/live1.php?stream=disney17"
+          }
+        ]
+      },
+      {
+        "category": "F1",
+        "title": "Fórmula 1: GP Qatar - Carrera | Cámara On Board",
+        "time": "13:00",
+        "options": [
+          {
+            "name": "Disney+",
+            "quality": "Calidad 720p",
+            "href": "https://tvlibre.st/eventos/?r=aHR0cHM6Ly9zdHJlYW14aGQxLmNvbS9saXZlMS5waHA/c3RyZWFtPWRpc25leTE4",
+            "url": "https://streamxhd1.com/live1.php?stream=disney18"
+          }
+        ]
+      },
+      {
+        "category": "FRA",
+        "title": "Ligue 1: Toulouse vs. Rennes",
+        "time": "13:15",
+        "options": [
+          {
+            "name": "ESPN 4",
+            "quality": "Calidad 720p",
+            "href": "https://tvlibre.st/en-vivo/espn-4/",
+            "url": null
+          },
+          {
+            "name": "Disney+",
+            "quality": "Calidad 720p",
+            "href": "https://tvlibre.st/eventos/?r=aHR0cHM6Ly9zdHJlYW10cDk5YS5zYnMvZ2xvYmFsMS5waHA/c3RyZWFtPWRpc25leTE2",
+            "url": "https://streamtp99a.sbs/global1.php?stream=disney16"
+          }
+        ]
+      },
+      {
+        "category": "ENG",
+        "title": "Premier League: Arsenal vs. Manchester City",
+        "time": "13:30",
+        "options": [
+          {
+            "name": "ESPN 1",
+            "quality": "Calidad 720p",
+            "href": "https://tvlibre.st/en-vivo/espn/",
+            "url": null
+          },
+          {
+            "name": "Disney+",
+            "quality": "Calidad 720p",
+            "href": "https://tvlibre.st/eventos/?r=aHR0cHM6Ly9zdHJlYW10cDk5YS5zYnMvZ2xvYmFsMS5waHA/c3RyZWFtPWRpc25leTE3",
+            "url": "https://streamtp99a.sbs/global1.php?stream=disney17"
+          },
+          {
+            "name": "MAX",
+            "quality": "Calidad 720p",
+            "href": "https://tvlibre.st/eventos/?r=aHR0cHM6Ly9zdHJlYW10cDk5YS5zYnMvZ2xvYmFsMS5waHA/c3RyZWFtPW1heDM=",
+            "url": "https://streamtp99a.sbs/global1.php?stream=max3"
+          }
+        ]
+      },
+      {
+        "category": "ALE",
+        "title": "Bundesliga: Hoffenheim vs. Augsburg",
+        "time": "13:30",
+        "options": [
+          {
+            "name": "Disney+",
+            "quality": "Calidad 720p",
+            "href": "https://tvlibre.st/eventos/?r=aHR0cHM6Ly9zdHJlYW10cDk5YS5zYnMvZ2xvYmFsMS5waHA/c3RyZWFtPWRpc25leTE4",
+            "url": "https://streamtp99a.sbs/global1.php?stream=disney18"
+          }
+        ]
+      },
+      {
+        "category": "IT",
+        "title": "Serie A: Roma vs. Monza",
+        "time": "14:00",
+        "options": [
+          {
+            "name": "Disney+",
+            "quality": "Calidad 720p",
+            "href": "https://tvlibre.st/eventos/?r=aHR0cHM6Ly9zdHJlYW10cDk5YS5zYnMvZ2xvYmFsMS5waHA/c3RyZWFtPWRpc25leTE5",
+            "url": "https://streamtp99a.sbs/global1.php?stream=disney19"
+          }
+        ]
+      },
+      {
+        "category": "ES",
+        "title": "LaLiga: Celta de Vigo vs. Villarreal",
+        "time": "14:30",
+        "options": [
+          {
+            "name": "DSports",
+            "quality": "Calidad 720p",
+            "href": "https://tvlibre.st/eventos/?r=aHR0cHM6Ly9zdHJlYW10cDk5YS5zYnMvcmV0dXJuL2RzcG9ydHMtZnVsbEhELXJlY29tZW5kYWRvLmh0bWw=",
+            "url": "https://streamtp99a.sbs/return/dsports-fullHD-recomendado.html"
+          },
+          {
+            "name": "DSports",
+            "quality": "Calidad 720p",
+            "href": "https://tvlibre.st/en-vivo/dsports/",
+            "url": null
+          },
+          {
+            "name": "ESPN+",
+            "quality": "Calidad 720p",
+            "href": "https://tvlibre.st/eventos/?r=aHR0cHM6Ly9zdHJlYW10cDk5YS5zYnMvZ2xvYmFsMS5waHA/c3RyZWFtPWVzcG5wbHVzMw==",
+            "url": "https://streamtp99a.sbs/global1.php?stream=espnplus3"
+          }
+        ]
+      },
+      {
+        "category": "ALE",
+        "title": "Bundesliga: Borussia Dortmund vs. Bayer Leverkusen",
+        "time": "15:30",
+        "options": [
+          {
+            "name": "Disney+",
+            "quality": "Calidad 720p",
+            "href": "https://tvlibre.st/eventos/?r=aHR0cHM6Ly9zdHJlYW10cDk5YS5zYnMvZ2xvYmFsMS5waHA/c3RyZWFtPWRpc25leTIw",
+            "url": "https://streamtp99a.sbs/global1.php?stream=disney20"
+          },
+          {
+            "name": "ESPN 2",
+            "quality": "Calidad 720p",
+            "href": "https://tvlibre.st/eventos/?r=aHR0cHM6Ly9zdHJlYW10cDk5YS5zYnMvZ2xvYmFsMS5waHA/c3RyZWFtPWVzcG4y",
+            "url": "https://streamtp99a.sbs/global1.php?stream=espn2"
+          },
+          {
+            "name": "Disney+ (Extensión)",
+            "quality": "Calidad 720p",
+            "href": "https://tvlibre.st/eventos/?r=aHR0cHM6Ly9iZXN0bGVhZ3VlLmxpZmUvdG9rLmh0bWw/Z2V0PVJWTlFUak0=",
+            "url": "https://bestleague.life/tok.html?get=RVNQTjM"
+          }
+        ]
+      },
+      {
+        "category": "BRA",
+        "title": "Brasileirão: Coritiba vs. Flamengo",
+        "time": "16:00",
+        "options": [
+          {
+            "name": "Premiere 1 BR",
+            "quality": "Calidad 720p",
+            "href": "https://tvlibre.st/eventos/?r=aHR0cHM6Ly9zdHJlYW10cDk5YS5zYnMvZ2xvYmFsMS5waHA/c3RyZWFtPXByZW1pZXJlMQ==",
+            "url": "https://streamtp99a.sbs/global1.php?stream=premiere1"
+          }
+        ]
+      },
+      {
+        "category": "BRA",
+        "title": "Brasileirão: Vitória vs. Santos",
+        "time": "16:00",
+        "options": [
+          {
+            "name": "Premiere 3 BR",
+            "quality": "Calidad 720p",
+            "href": "https://tvlibre.st/eventos/?r=aHR0cHM6Ly9zdHJlYW10cDk5YS5zYnMvZ2xvYmFsMS5waHA/c3RyZWFtPXByZW1pZXJlMw==",
+            "url": "https://streamtp99a.sbs/global1.php?stream=premiere3"
+          }
+        ]
+      },
+      {
+        "category": "IT",
+        "title": "Serie A: Como vs. Juventus",
+        "time": "16:45",
+        "options": [
+          {
+            "name": "ESPN 1",
+            "quality": "Calidad 720p",
+            "href": "https://tvlibre.st/en-vivo/espn/",
+            "url": null
+          },
+          {
+            "name": "Disney+",
+            "quality": "Calidad 720p",
+            "href": "https://tvlibre.st/eventos/?r=aHR0cHM6Ly9zdHJlYW10cDk5YS5zYnMvZ2xvYmFsMS5waHA/c3RyZWFtPWRpc25leTI=",
+            "url": "https://streamtp99a.sbs/global1.php?stream=disney2"
+          }
+        ]
+      },
+      {
+        "category": "FRA",
+        "title": "Ligue 1: Olympique Lyonnais vs. Monaco",
+        "time": "16:45",
+        "options": [
+          {
+            "name": "Disney+",
+            "quality": "Calidad 720p",
+            "href": "https://tvlibre.st/eventos/?r=aHR0cHM6Ly9zdHJlYW10cDk5YS5zYnMvZ2xvYmFsMS5waHA/c3RyZWFtPWRpc25leTM=",
+            "url": "https://streamtp99a.sbs/global1.php?stream=disney3"
+          }
+        ]
+      },
+      {
         "category": "AR",
-        "title": "Primera Nacional: Deportivo Madryn vs. Gimnasia Jujuy",
-        "time": "20:00",
+        "title": "Liga Profesional: Rosario Central vs. Barracas Central",
+        "time": "17:00",
+        "options": [
+          {
+            "name": "ESPN Premium",
+            "quality": "Calidad 720p",
+            "href": "https://tvlibre.st/en-vivo/espn-premium/",
+            "url": null
+          },
+          {
+            "name": "Disney+",
+            "quality": "Calidad 720p",
+            "href": "https://tvlibre.st/eventos/?r=",
+            "url": null
+          }
+        ]
+      },
+      {
+        "category": "ES",
+        "title": "LaLiga: Real Sociedad vs. Sevilla",
+        "time": "17:00",
+        "options": [
+          {
+            "name": "Disney+",
+            "quality": "Calidad 720p",
+            "href": "https://tvlibre.st/eventos/?r=aHR0cHM6Ly9zdHJlYW10cDk5YS5zYnMvZ2xvYmFsMS5waHA/c3RyZWFtPWRpc25leTQ=",
+            "url": "https://streamtp99a.sbs/global1.php?stream=disney4"
+          },
+          {
+            "name": "ESPN 3",
+            "quality": "Calidad 720p",
+            "href": "https://tvlibre.st/eventos/?r=aHR0cHM6Ly9zdHJlYW10cDk5YS5zYnMvZ2xvYmFsMS5waHA/c3RyZWFtPWVzcG4z",
+            "url": "https://streamtp99a.sbs/global1.php?stream=espn3"
+          },
+          {
+            "name": "Disney+ (Extensión)",
+            "quality": "Calidad 720p",
+            "href": "https://tvlibre.st/eventos/?r=aHR0cHM6Ly9iZXN0bGVhZ3VlLmxpZmUvdG9rLmh0bWw/Z2V0PVJWTlFUakpmUVhKbg==",
+            "url": "https://bestleague.life/tok.html?get=RVNQTjJfQXJn"
+          }
+        ]
+      },
+      {
+        "category": "PE",
+        "title": "Liga 1: Sport Huancayo vs. Universitario",
+        "time": "17:00",
+        "options": [
+          {
+            "name": "L1 Max",
+            "quality": "Calidad 720p",
+            "href": "https://tvlibre.st/eventos/?r=aHR0cHM6Ly9zdHJlYW10cDk5YS5zYnMvZ2xvYmFsMS5waHA/c3RyZWFtPWxpZ2ExbWF4",
+            "url": "https://streamtp99a.sbs/global1.php?stream=liga1max"
+          }
+        ]
+      },
+      {
+        "category": "AR",
+        "title": "Primera B: Deportivo Camioneros vs. Talleres Remedios",
+        "time": "17:00",
         "options": [
           {
             "name": "LPF Play",
@@ -782,22 +1299,54 @@
         ]
       },
       {
-        "category": "USA",
-        "title": "MLS: Cincinnati vs. Nashville SC",
-        "time": "20:30",
+        "category": "AR",
+        "title": "Primera B: Deportivo Armenio vs. Arsenal",
+        "time": "17:00",
         "options": [
           {
-            "name": "MLS",
+            "name": "LPF Play",
             "quality": "Calidad 720p",
-            "href": "https://tvlibre.st/eventos/?r=aHR0cHM6Ly9zdHJlYW10cDk5YS5zYnMvZ2xvYmFsMS5waHA/c3RyZWFtPW1sczQ=",
-            "url": "https://streamtp99a.sbs/global1.php?stream=mls4"
+            "href": "https://tvlibre.st/eventos/?r=aHR0cHM6Ly9iZXN0bGVhZ3VlLmxpZmUvaGxzLnBocD9nZXQ9Mg==",
+            "url": "https://bestleague.life/hls.php?get=2"
+          }
+        ]
+      },
+      {
+        "category": "POR",
+        "title": "Primeira Liga: Porto vs. Sporting CP",
+        "time": "17:30",
+        "options": [
+          {
+            "name": "DSports",
+            "quality": "Calidad 720p",
+            "href": "https://tvlibre.st/eventos/?r=aHR0cHM6Ly9zdHJlYW10cDk5YS5zYnMvcmV0dXJuL2RzcG9ydHMtZnVsbEhELXJlY29tZW5kYWRvLmh0bWw=",
+            "url": "https://streamtp99a.sbs/return/dsports-fullHD-recomendado.html"
+          },
+          {
+            "name": "DSports",
+            "quality": "Calidad 720p",
+            "href": "https://tvlibre.st/en-vivo/dsports/",
+            "url": null
           }
         ]
       },
       {
         "category": "CH",
-        "title": "Primera División: Colo-Colo vs. La Serena",
-        "time": "20:30",
+        "title": "Primera División: Universidad Católica vs. Huachipato",
+        "time": "18:00",
+        "options": [
+          {
+            "name": "MAX",
+            "quality": "Calidad 720p",
+            "href": "https://tvlibre.st/eventos/?r=aHR0cHM6Ly9zdHJlYW10cDk5YS5zYnMvZ2xvYmFsMS5waHA/c3RyZWFtPW1heDQ=",
+            "url": "https://streamtp99a.sbs/global1.php?stream=max4"
+          }
+        ]
+      },
+      {
+        "category": "CH",
+        "title": "Primera División: Deportes Concepción vs. Universidad Chile",
+        "time": "18:00",
         "options": [
           {
             "name": "TNT Sports Premium Chile",
@@ -809,8 +1358,47 @@
       },
       {
         "category": "BRA",
-        "title": "Brasileirão: Botafogo vs. Bahia",
-        "time": "21:00",
+        "title": "Brasileirão: Internacional vs. RB Bragantino",
+        "time": "18:30",
+        "options": [
+          {
+            "name": "Premiere 2 BR",
+            "quality": "Calidad 720p",
+            "href": "https://tvlibre.st/eventos/?r=aHR0cHM6Ly9zdHJlYW10cDk5YS5zYnMvZ2xvYmFsMS5waHA/c3RyZWFtPXByZW1pZXJlMg==",
+            "url": "https://streamtp99a.sbs/global1.php?stream=premiere2"
+          }
+        ]
+      },
+      {
+        "category": "BRA",
+        "title": "Brasileirão: Corinthians vs. Grêmio",
+        "time": "18:30",
+        "options": [
+          {
+            "name": "Amazon",
+            "quality": "Calidad 720p",
+            "href": "https://tvlibre.st/eventos/?r=aHR0cHM6Ly9zdHJlYW10cDk5YS5zYnMvZ2xvYmFsMS5waHA/c3RyZWFtPWFtYXpvbjE=",
+            "url": "https://streamtp99a.sbs/global1.php?stream=amazon1"
+          }
+        ]
+      },
+      {
+        "category": "BRA",
+        "title": "Brasileirão: Mirassol vs. Athletico-PR",
+        "time": "18:30",
+        "options": [
+          {
+            "name": "Premiere 4 BR",
+            "quality": "Calidad 720p",
+            "href": "https://tvlibre.st/eventos/?r=aHR0cHM6Ly9zdHJlYW10cDk5YS5zYnMvZ2xvYmFsMS5waHA/c3RyZWFtPXByZW1pZXJlNA==",
+            "url": "https://streamtp99a.sbs/global1.php?stream=premiere4"
+          }
+        ]
+      },
+      {
+        "category": "BRA",
+        "title": "Brasileirão: Atlético Mineiro vs. Vasco da Gama",
+        "time": "19:30",
         "options": [
           {
             "name": "Premiere 1 BR",
@@ -821,40 +1409,27 @@
         ]
       },
       {
-        "category": "COL",
-        "title": "Liga BetPlay: Santa Fe vs. Atlético Nacional",
-        "time": "21:30",
-        "options": [
-          {
-            "name": "Win+ Fútbol",
-            "quality": "Calidad 720p",
-            "href": "https://tvlibre.st/eventos/?r=aHR0cHM6Ly9zdHJlYW10cDk5YS5zYnMvZ2xvYmFsMS5waHA/c3RyZWFtPXdpbnBsdXM=",
-            "url": "https://streamtp99a.sbs/global1.php?stream=winplus"
-          }
-        ]
-      },
-      {
         "category": "AR",
-        "title": "Liga Profesional: Instituto vs. River Plate",
-        "time": "22:00",
+        "title": "Liga Profesional: Boca Juniors vs. Gimnasia La Plata",
+        "time": "20:30",
         "options": [
           {
-            "name": "ESPN Premium",
+            "name": "TNT Sports Premium",
             "quality": "Calidad 720p",
-            "href": "https://tvlibre.st/en-vivo/espn-premium/",
+            "href": "https://tvlibre.st/en-vivo/tnt-sports/",
             "url": null
           },
           {
             "name": "Disney+",
             "quality": "Calidad 720p",
-            "href": "https://tvlibre.st/eventos/?r=aHR0cHM6Ly9zdHJlYW10cDk5YS5zYnMvZ2xvYmFsMS5waHA/c3RyZWFtPWRpc25leTk=",
-            "url": "https://streamtp99a.sbs/global1.php?stream=disney9"
+            "href": "https://tvlibre.st/eventos/?r=aHR0cHM6Ly9zdHJlYW10cDk5YS5zYnMvZ2xvYmFsMS5waHA/c3RyZWFtPWRpc25leTU=",
+            "url": "https://streamtp99a.sbs/global1.php?stream=disney5"
           },
           {
             "name": "Disney+ 2",
             "quality": "Calidad 720p",
-            "href": "https://tvlibre.st/eventos/?r=aHR0cHM6Ly9zdHJlYW14aGQxLmNvbS9saXZlMS5waHA/c3RyZWFtPWRpc25leTMw",
-            "url": "https://streamxhd1.com/live1.php?stream=disney30"
+            "href": "https://tvlibre.st/eventos/?r=aHR0cHM6Ly9zdHJlYW14aGQxLmNvbS9saXZlMS5waHA/c3RyZWFtPWRpc25leTQ=",
+            "url": "https://streamxhd1.com/live1.php?stream=disney4"
           },
           {
             "name": "ESPN 1",
@@ -865,47 +1440,61 @@
         ]
       },
       {
-        "category": "MEX",
-        "title": "Liga MX: Atlas vs. Toluca",
+        "category": "COL",
+        "title": "Liga BetPlay: Medellín vs. Once Caldas",
+        "time": "20:30",
+        "options": [
+          {
+            "name": "Win+ Fútbol",
+            "quality": "Calidad 720p",
+            "href": "https://tvlibre.st/eventos/?r=aHR0cHM6Ly9zdHJlYW10cDk5YS5zYnMvZ2xvYmFsMS5waHA/c3RyZWFtPXdpbnBsdXM=",
+            "url": "https://streamtp99a.sbs/global1.php?stream=winplus"
+          }
+        ]
+      },
+      {
+        "category": "CH",
+        "title": "Primera División: Unión La Calera vs. Univ. Concepción",
+        "time": "20:30",
+        "options": [
+          {
+            "name": "TNT Sports Premium Chile",
+            "quality": "Calidad 720p",
+            "href": "https://tvlibre.st/eventos/?r=aHR0cHM6Ly9zdHJlYW10cDk5YS5zYnMvZ2xvYmFsMS5waHA/c3RyZWFtPXRudHNwb3J0c2NoaWxl",
+            "url": "https://streamtp99a.sbs/global1.php?stream=tntsportschile"
+          }
+        ]
+      },
+      {
+        "category": "NFL",
+        "title": "NFL: Las Vegas Raiders vs. Cleveland Browns",
         "time": "22:00",
         "options": [
           {
-            "name": "Canal 5 MX",
+            "name": "ESPN 2",
             "quality": "Calidad 720p",
-            "href": "https://tvlibre.st/eventos/?r=aHR0cHM6Ly9zdHJlYW10cDk5YS5zYnMvcmV0dXJuL2NhbmFsNW14LXJlY29tZW5kYWRvLWZ1bGxoZC5odG1s",
-            "url": "https://streamtp99a.sbs/return/canal5mx-recomendado-fullhd.html"
-          },
-          {
-            "name": "TUDN",
-            "quality": "Calidad 720p",
-            "href": "https://tvlibre.st/eventos/?r=aHR0cHM6Ly9zdHJlYW10cDk5YS5zYnMvZ2xvYmFsMS5waHA/c3RyZWFtPXR1ZG51cw==",
-            "url": "https://streamtp99a.sbs/global1.php?stream=tudnus"
-          },
-          {
-            "name": "TUDN MX",
-            "quality": "Calidad 720p",
-            "href": "https://tvlibre.st/eventos/?r=aHR0cHM6Ly9zdHJlYW10cDk5YS5zYnMvZ2xvYmFsMS5waHA/c3RyZWFtPXR1ZG5teA==",
-            "url": "https://streamtp99a.sbs/global1.php?stream=tudnmx"
-          }
-        ]
-      },
-      {
-        "category": "USA",
-        "title": "MLS: Los Angeles FC vs. St. Louis City",
-        "time": "22:30",
-        "options": [
-          {
-            "name": "MLS",
-            "quality": "Calidad 720p",
-            "href": "https://tvlibre.st/eventos/?r=aHR0cHM6Ly9zdHJlYW10cDk5YS5zYnMvZ2xvYmFsMS5waHA/c3RyZWFtPW1sczU=",
-            "url": "https://streamtp99a.sbs/global1.php?stream=mls5"
+            "href": "https://tvlibre.st/en-vivo/espn-2/",
+            "url": null
           }
         ]
       },
       {
         "category": "MEX",
-        "title": "Liga MX: América vs. Monterrey",
-        "time": "00:10",
+        "title": "Liga MX: Guadalajara vs. Pachuca",
+        "time": "22:07",
+        "options": [
+          {
+            "name": "Telemundo",
+            "quality": "Calidad 720p",
+            "href": "https://tvlibre.st/eventos/?r=aHR0cHM6Ly9zdHJlYW10cDk5YS5zYnMvZ2xvYmFsMS5waHA/c3RyZWFtPXRlbGVtdW5kbw==",
+            "url": "https://streamtp99a.sbs/global1.php?stream=telemundo"
+          }
+        ]
+      },
+      {
+        "category": "MEX",
+        "title": "Liga MX: Cruz Azul vs. León",
+        "time": "00:00",
         "options": [
           {
             "name": "Canal 5 MX",
