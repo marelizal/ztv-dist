@@ -1,7 +1,7 @@
 {
-  "versionCode": 38,
-  "versionName": "1.4.30",
-  "apk": "https://raw.githubusercontent.com/marelizal/ztv-dist/main/releases/Z-1.4.30.apk",
-  "sha256": "1844918ad1788e58f4833ac3290a2af33db0d4a447aa123b5338d719db815911",
-  "notes": "Corrige canales Deportes/agenda: renueva enlaces efímeros al volver y evita el error de canal inexistente."
+  "versionCode": 39,
+  "versionName": "1.4.31",
+  "apk": "https://raw.githubusercontent.com/marelizal/ztv-dist/main/releases/Z-1.4.31.apk",
+  "sha256": "5bbc228ac78cae1a4cf089cecf7fa635d8025ef13d3befe909e2a58d5bbb545e",
+  "notes": "El splash y el saludo se muestran una sola vez al arrancar y ya no reaparecen al volver con Atrás."
 }
