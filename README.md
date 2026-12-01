@@ -1,59 +1,72 @@
 # ztv-dist
 
-Distribucion publica de ZTV. Este repo **no tiene codigo**: solo datos que la
-TV descarga por HTTP.
+Distribución pública de ZTV. Este repo **no tiene código**: solo los datos y paquetes
+que los clientes descargan por HTTP.
 
-## Que hay aqui
+## Canales
 
-| Ruta | Para que la usa la TV |
-|---|---|
-| `seeds.json` (rama `seeds`) | Pool de semillas de sesion, cifrado. |
-| `version.json` (rama `main`) | Manifiesto de actualizacion OTA. |
-| `releases/` | Paquetes `.ipk` publicados para instalar. |
+| Cliente | Manifiesto | Paquete |
+|---|---|---|
+| Android TV / Fire TV | `android-update.json` (rama `main`) | `releases/Z-<version>.apk` |
+| webOS | `version.json` (rama `main`) | `releases/com.zafiro.tv_<version>_all.ipk` |
+| Semillas de sesión | `seeds.json` (rama `seeds`) | — |
 
-## URLs que consume la TV
+## URLs que consumen los clientes
 
 ```
-https://raw.githubusercontent.com/marelizal/ztv-dist/seeds/seeds.json
+https://raw.githubusercontent.com/marelizal/ztv-dist/main/android-update.json
 https://raw.githubusercontent.com/marelizal/ztv-dist/main/version.json
+https://raw.githubusercontent.com/marelizal/ztv-dist/seeds/seeds.json
 ```
 
-Las dos van horneadas en el paquete webOS, en
-`platforms/webos/service/com.zafiro.tv.service/config.json`.
+La app Android lee `android-update.json`; el `seedsUrl` de `ztv-tv-api` y el de la app
+apuntan al branch `seeds` (el `seeds.json` de `main` es solo un respaldo histórico y no se
+consume).
 
-## Pool de semillas cifrado
-
-El pool travels cifrado: son credenciales de sesion y no van en claro a un
-repo publico.
-
-- Formato: `{"v":1,"alg":"aes-256-gcm","data":"<base64>"}`.
-- La clave la tiene solo el service, horneada en el paquete webOS.
-- El service descifra el pool al descargarlo; si la clave no esta o el
-  contenido no descifra, se descarta el pool y se sigue con la sesion propia.
-
-Quien publica el pool cifrado es el repo privado del proyecto, con el
-workflow `seeds.yml`: acuña semillas, las cifra y las sube a la rama `seeds`.
-
-## Quien publica
-
-El repo privado del proyecto genera y publica todo aca:
-
-- `seeds.json`: el workflow `seeds.yml` acuña, cifra y sube el pool.
-- `version.json` y los `.ipk`: el workflow `publish.yml` los sube al tag.
-
-Este repo no tiene secrets ni workflows: es solo el destino de las
-publicaciones.
-
-## version.json
+## `android-update.json`
 
 ```json
 {
-  "version": "0.1.3",
-  "name": "z-tvsm",
-  "minWebos": "1.0.0",
-  "ipkUrl": "https://github.com/marelizal/ztv-dist/releases/download/v0.1.3/com.zafiro.tv_0.1.3_all.ipk",
+  "versionCode": 39,
+  "versionName": "1.4.31",
+  "apk": "https://raw.githubusercontent.com/marelizal/ztv-dist/main/releases/Z-1.4.31.apk",
   "sha256": "…",
-  "changelog": "…",
-  "releaseDate": "2026-11-12"
+  "notes": "…"
 }
 ```
+
+`versionCode` debe subir en cada release; la app compara contra el instalado.
+
+## `version.json` (webOS)
+
+```json
+{
+  "version": "0.1.4",
+  "name": "z-tvsm",
+  "minWebos": "1.0.0",
+  "ipkUrl": "https://github.com/marelizal/ztv-dist/releases/download/v0.1.4/com.zafiro.tv_0.1.4_all.ipk",
+  "sha256": "…",
+  "changelog": "…",
+  "releaseDate": "2026-11-13"
+}
+```
+
+## Pool de semillas cifrado
+
+Son credenciales de sesión: viajan cifradas, nunca en claro.
+
+- Formato: `{"v":1,"alg":"aes-256-gcm","data":"<base64>"}`.
+- La clave (AES-256, hex de 32 bytes) la tienen el service webOS y `ztv-tv-api`
+  (`ZTV_SEEDS_KEY`). Sin clave o si no descifra, se descarta el pool y se sigue con la
+  sesión propia.
+- Las semillas **no** activan dispositivos: solo alimentan la sesión del portal.
+
+## Quién publica
+
+El repo privado del proyecto genera y publica acá:
+
+- `seeds.json` (rama `seeds`): workflow `seeds.yml` (acuña, cifra y sube).
+- `android-update.json` + `releases/*.apk`: release Android firmada.
+- `version.json` + `releases/*.ipk`: release webOS.
+
+Este repo no tiene secrets ni workflows: es solo el destino de las publicaciones.
