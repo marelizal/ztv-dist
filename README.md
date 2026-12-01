@@ -1,7 +1,7 @@
 # ztv-dist
 
-Distribución pública de ZTV. Este repo **no tiene código**: solo los datos y paquetes
-que los clientes descargan por HTTP.
+Distribución pública de ZTV. No contiene la app: guarda los datos y paquetes que los
+clientes descargan por HTTP, más las herramientas que los generan y publican.
 
 ## Canales
 
@@ -61,12 +61,24 @@ Son credenciales de sesión: viajan cifradas, nunca en claro.
   sesión propia.
 - Las semillas **no** activan dispositivos: solo alimentan la sesión del portal.
 
+## Workflows y herramientas
+
+Este repo corre los workflows que mantienen los datos:
+
+| Workflow | Qué hace |
+|---|---|
+| `.github/workflows/seeds.yml` | Acuña semillas con `tools/mint-seeds.js` (TTL 8 h), las cifra y las publica en la rama `seeds`. |
+| `.github/workflows/pelotalibre-check.yml` | Verifica canales la18hd y arma `sports.json` con la agenda de tvlibre vía `tools/build_sports.py`. |
+
+`tools/` contiene esos scripts (`mint-seeds.js`, `build_sports.py`, `renew_pelotalibre_links.py`,
+`fetch_tvlibre_agenda.py`) y el vendor de Magis que usan.
+
 ## Quién publica
 
-El repo privado del proyecto genera y publica acá:
-
-- `seeds.json` (rama `seeds`): workflow `seeds.yml` (acuña, cifra y sube).
+- `seeds.json` (rama `seeds`): workflow `seeds.yml`.
+- `sports.json` (rama `main`): workflow `pelotalibre-check.yml`.
 - `android-update.json` + `releases/*.apk`: release Android firmada.
 - `version.json` + `releases/*.ipk`: release webOS.
 
-Este repo no tiene secrets ni workflows: es solo el destino de las publicaciones.
+Los manifiestos y paquetes se commitean desde el repo privado del proyecto; los workflows de
+este repo solo mantienen semillas y deportes.
