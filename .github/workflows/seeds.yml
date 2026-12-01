@@ -2,13 +2,20 @@ name: seeds
 
 on:
   schedule:
-    - cron: "23 * * * *"
+    # Corre cada 30 min; el script solo acuña si el pool está por vencer
+    # o le faltan semillas (refresh-before-hours / min-pool).
+    - cron: "7,37 * * * *"
   workflow_dispatch:
     inputs:
       count:
         description: "Semillas nuevas a acuñar"
         required: false
         default: "30"
+      force:
+        description: "Acuñar aunque el pool esté sano"
+        required: false
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -31,7 +38,36 @@ jobs:
           ref: seeds
           path: pool
 
+      - name: Decidir si hace falta acuñar
+        id: decide
+        shell: bash
+        env:
+          FORCE: ${{ inputs.force && '1' || '' }}
+        run: |
+          if [ "$FORCE" = "1" ]; then
+            echo "needs_mint=true" >> "$GITHUB_OUTPUT"
+            echo "force=true; acuño sin mirar el pool"
+            exit 0
+          fi
+          set +e
+          node tools/mint-seeds.js --check-only --count "${{ inputs.count || '30' }}" --ttl-hours 8 --refresh-before-hours 1.5 --pool pool/seeds.json --out pool/seeds.json
+          code=$?
+          if [ "$code" -eq 0 ]; then
+            echo "needs_mint=false" >> "$GITHUB_OUTPUT"
+            echo "pool sano; no hace falta acuñar"
+            exit 0
+          elif [ "$code" -eq 10 ]; then
+            echo "needs_mint=true" >> "$GITHUB_OUTPUT"
+            echo "pool por vencer o incompleto; hace falta acuñar"
+            exit 0
+          else
+            echo "needs_mint=true" >> "$GITHUB_OUTPUT"
+            echo "check devolvió $code; acuño por seguridad"
+            exit 0
+          fi
+
       - name: Conectar Cloudflare WARP (evita bloqueo de IP datacenter de Azure)
+        if: steps.decide.outputs.needs_mint == 'true'
         uses: fscarmen/warp-on-actions@v1.4
         with:
           mode: wireguard
@@ -39,13 +75,22 @@ jobs:
         continue-on-error: true
 
       - name: Verificar IP de salida
+        if: steps.decide.outputs.needs_mint == 'true'
         run: |
           curl -s https://cloudflare.com/cdn-cgi/trace || true
 
       - name: Acunar semillas
-        run: node tools/mint-seeds.js --count "${{ inputs.count || '30' }}" --ttl-hours 8 --pool pool/seeds.json --out pool/seeds.json --soft-fail
+        if: steps.decide.outputs.needs_mint == 'true'
+        env:
+          FORCE: ${{ inputs.force && '1' || '' }}
+        shell: bash
+        run: |
+          FORCE_FLAG=""
+          [ "$FORCE" = "1" ] && FORCE_FLAG="--force"
+          node tools/mint-seeds.js --count "${{ inputs.count || '30' }}" --ttl-hours 8 --refresh-before-hours 1.5 --pool pool/seeds.json --out pool/seeds.json $FORCE_FLAG --soft-fail
 
       - name: Publicar pool (plano como Hydra)
+        if: steps.decide.outputs.needs_mint == 'true'
         working-directory: pool
         run: |
           git config user.name "ztvsm-seeds"

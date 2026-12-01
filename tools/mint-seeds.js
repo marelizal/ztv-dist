@@ -15,6 +15,10 @@ function arg(name, fallback) {
 var COUNT = Math.max(1, parseInt(arg("count", "30"), 10) || 30);
 var MAX = Math.max(1, parseInt(arg("max", "200"), 10) || 200);
 var TTL_HOURS = Math.max(1, parseFloat(arg("ttl-hours", "8")) || 8);
+var REFRESH_BEFORE_HOURS = Math.max(0, parseFloat(arg("refresh-before-hours", "1.5")) || 1.5);
+var MIN_POOL = Math.max(1, parseInt(arg("min-pool", String(COUNT)), 10) || COUNT);
+var FORCE = process.argv.indexOf("--force") !== -1;
+var CHECK_ONLY = process.argv.indexOf("--check-only") !== -1;
 var POOL_FILE = path.resolve(arg("pool", path.join(__dirname, "..", "dist", "seeds", "seeds.json")));
 var OUT_FILE = path.resolve(arg("out", POOL_FILE));
 
@@ -347,8 +351,44 @@ function writePool(seeds) {
   log("pool escrito en " + OUT_FILE + " (" + seeds.length + " semillas)");
 }
 
+function poolHealth(list, at) {
+  var usableList = [];
+  var earliestExp = Infinity;
+  for (var k = 0; k < list.length; k++) {
+    var e = list[k];
+    if (!usable(e, at)) continue;
+    usableList.push(e);
+    if (typeof e.exp === "number" && e.exp < earliestExp) earliestExp = e.exp;
+  }
+  return {
+    usable: usableList.length,
+    earliestExp: earliestExp === Infinity ? 0 : earliestExp,
+    minRemainingSec: earliestExp === Infinity ? 0 : (earliestExp - at),
+  };
+}
+
+function fmtHours(sec) {
+  return (sec / 3600).toFixed(2) + "h";
+}
+
+var currentPool = readPool();
+var health = poolHealth(currentPool, nowSec());
+var refreshBeforeSec = Math.round(REFRESH_BEFORE_HOURS * 3600);
+
 log("servicio: " + SVC_DIR);
-log("acuñando " + COUNT + " semillas (vida declarada " + TTL_HOURS + " h)");
+log("pool actual: " + health.usable + " utilizables" + (health.earliestExp ? ", próxima expiración en " + fmtHours(health.minRemainingSec) : ""));
+
+if (!FORCE && health.usable >= MIN_POOL && health.minRemainingSec > refreshBeforeSec) {
+  log("pool sano (>= " + MIN_POOL + " utilizables y expira en " + fmtHours(health.minRemainingSec) + " > " + REFRESH_BEFORE_HOURS + "h). No acuño.");
+  process.exit(0);
+}
+
+if (CHECK_ONLY) {
+  log("pool necesita refresco (utilizables=" + health.usable + ", minPool=" + MIN_POOL + ", restante=" + fmtHours(health.minRemainingSec) + ", umbral=" + REFRESH_BEFORE_HOURS + "h).");
+  process.exit(10);
+}
+
+log("acuñando " + COUNT + " semillas (vida declarada " + TTL_HOURS + " h, refresh antes de " + REFRESH_BEFORE_HOURS + "h)");
 
 var fresh = [];
 var i = 0;
