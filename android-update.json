@@ -1,7 +1,7 @@
 {
-  "versionCode": 39,
-  "versionName": "1.4.31",
-  "apk": "https://raw.githubusercontent.com/marelizal/ztv-dist/main/releases/Z-1.4.31.apk",
-  "sha256": "5bbc228ac78cae1a4cf089cecf7fa635d8025ef13d3befe909e2a58d5bbb545e",
-  "notes": "El splash y el saludo se muestran una sola vez al arrancar y ya no reaparecen al volver con Atrás."
+  "versionCode": 40,
+  "versionName": "1.4.32",
+  "apk": "https://raw.githubusercontent.com/marelizal/ztv-dist/main/releases/Z-1.4.32.apk",
+  "sha256": "7898896a9f0369b5f6fc469a33e3aefa98bed4f768bda2e0d7e6efbc797fcd64",
+  "notes": "Control remoto: las pestañas Películas y Series muestran categorías y Continuar viendo; se corrige navegación de series y favoritos desde el celular."
 }
