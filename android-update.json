@@ -1,7 +1,7 @@
 {
-  "versionCode": 42,
-  "versionName": "1.4.34",
-  "apk": "https://raw.githubusercontent.com/marelizal/ztv-dist/main/releases/Z-1.4.34.apk",
-  "sha256": "c1a0360a56552049b4c7cd02b74978ad56786ed1793783f24a3f71436b5d74a5",
-  "notes": "Fixes de reproducción y control remoto, Telefe en app, destacados/categorías más recientes, Acerca de Z, idioma solo español y sin URL de update personalizada."
+  "versionCode": 43,
+  "versionName": "1.4.35",
+  "apk": "https://raw.githubusercontent.com/marelizal/ztv-dist/main/releases/Z-1.4.35.apk",
+  "sha256": "44f9934eb7226cd721df0ea562b83f43bcd3bde126ad42a069e0860500c6c6d1",
+  "notes": "Presencia en tiempo real: la app envía heartbeat para que el panel muestre quién la está usando."
 }
