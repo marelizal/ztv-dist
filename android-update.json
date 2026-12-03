@@ -1,7 +1,7 @@
 {
-  "versionCode": 44,
-  "versionName": "1.4.36",
-  "apk": "https://raw.githubusercontent.com/marelizal/ztv-dist/main/releases/Z-1.4.36.apk",
-  "sha256": "d779c650cd3096f05aadbaa452c445ece343956978605c41951eb91449ca3ada",
-  "notes": "Catálogo portal: homeAll/columnAll paginan todas las páginas para traer series y películas completas."
+  "versionCode": 45,
+  "versionName": "1.4.37",
+  "apk": "https://raw.githubusercontent.com/marelizal/ztv-dist/main/releases/Z-1.4.37.apk",
+  "sha256": "02398900b172dfb45c92e19f1defaf9d741681b538306a322f4434f6cdbaaf6f",
+  "notes": "Ajustes: el apartado 'Acerca de Z' muestra el nombre correcto."
 }
