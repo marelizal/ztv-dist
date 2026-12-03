@@ -1,7 +1,7 @@
 {
-  "versionCode": 45,
-  "versionName": "1.4.37",
-  "apk": "https://raw.githubusercontent.com/marelizal/ztv-dist/main/releases/Z-1.4.37.apk",
-  "sha256": "02398900b172dfb45c92e19f1defaf9d741681b538306a322f4434f6cdbaaf6f",
-  "notes": "Ajustes: el apartado 'Acerca de Z' muestra el nombre correcto."
+  "versionCode": 46,
+  "versionName": "1.4.38",
+  "apk": "https://raw.githubusercontent.com/marelizal/ztv-dist/main/releases/Z-1.4.38.apk",
+  "sha256": "9e946d40183aa316e96685088c18d14e02838bdf015fa068222893eb9805edc8",
+  "notes": "Sonido de inicio después del saludo de bienvenida."
 }
