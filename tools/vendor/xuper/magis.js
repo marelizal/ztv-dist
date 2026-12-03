@@ -1387,6 +1387,58 @@ function column(e, r, t) {
       );
     }));
 }
+function fetchAllNextColumns(e, r, t) {
+  "function" == typeof r && ((t = r), (r = {}));
+  var n = trim(e);
+  if (!n) return t(new Error("columnCode requerido"));
+  var maxPages = Math.max(1, parseInt(r.maxPages, 10) || 200),
+    startPage = Math.max(1, parseInt(r.startPage, 10) || 1),
+    pageSize = Math.max(1, parseInt(r.pageSize, 10) || 60),
+    page = startPage,
+    all = [],
+    seen = {};
+  function next() {
+    if (page - startPage >= maxPages)
+      return t(null, { root: n, items: all, pages: page - startPage, truncated: !0 });
+    ensureSession(function (err) {
+      if (err) return t(err);
+      call(
+        "getNextColumns",
+        { columnCode: n, pageNum: page, pageSize: pageSize, version: "" },
+        function (err2, resp) {
+          if (err2) return t(err2);
+          var items = itemsFromTree(resp, r.root || "");
+          for (var i = 0; i < items.length; i++) {
+            var it = items[i];
+            if (it && it.id && !seen[it.id]) {
+              seen[it.id] = 1;
+              all.push(it);
+            }
+          }
+          if (items.length < pageSize)
+            return t(null, { root: n, items: all, pages: page - startPage + 1, truncated: !1 });
+          page++;
+          next();
+        }
+      );
+    });
+  }
+  next();
+}
+function homeAll(e, r, t) {
+  "function" == typeof r && ((t = r), (r = {}));
+  e = ROOT_CODES[e] ? e : "movies";
+  return fetchAllNextColumns(ROOT_CODES[e], { root: e, maxPages: r && r.maxPages }, function (err, data) {
+    if (err) return t(err);
+    t(null, { root: e, items: data.items || [], pages: data.pages, truncated: !!data.truncated });
+  });
+}
+function columnAll(e, r, t) {
+  "function" == typeof r && ((t = r), (r = {}));
+  var n = trim(e);
+  if (!n) return t(new Error("columnCode requerido"));
+  return fetchAllNextColumns(n, { maxPages: r && r.maxPages }, t);
+}
 function search(e, r, t) {
   "function" == typeof r && ((t = r), (r = 1));
   var n = trim(e);
@@ -2372,6 +2424,8 @@ function resolveLive(e, r, force) {
 }
 module.exports = {
   home: home,
+  homeAll: homeAll,
+  columnAll: columnAll,
   search: search,
   detail: detail,
   mediaInfo: mediaInfo,

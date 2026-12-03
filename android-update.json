@@ -1,7 +1,7 @@
 {
-  "versionCode": 43,
-  "versionName": "1.4.35",
-  "apk": "https://raw.githubusercontent.com/marelizal/ztv-dist/main/releases/Z-1.4.35.apk",
-  "sha256": "44f9934eb7226cd721df0ea562b83f43bcd3bde126ad42a069e0860500c6c6d1",
-  "notes": "Presencia en tiempo real: la app envía heartbeat para que el panel muestre quién la está usando."
+  "versionCode": 44,
+  "versionName": "1.4.36",
+  "apk": "https://raw.githubusercontent.com/marelizal/ztv-dist/main/releases/Z-1.4.36.apk",
+  "sha256": "d779c650cd3096f05aadbaa452c445ece343956978605c41951eb91449ca3ada",
+  "notes": "Catálogo portal: homeAll/columnAll paginan todas las páginas para traer series y películas completas."
 }
