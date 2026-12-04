@@ -2130,6 +2130,8 @@ function getLiveChannels(e, r, t, n) {
                 l.posterList &&
                 l.posterList.length &&
                 (u = text(l.posterList[0].fileUrl));
+              var liveLang = trim(l.language || l.lang || l.languageCode || l.audioLang || l.audioLanguage || "").toLowerCase();
+              if (liveLang && /^(?:en|eng|english|ingles|ingl[eé]s)\b/.test(liveLang)) continue;
               var d = {
                 channelCode: l.channelCode,
                 index: l.channelNumber || a.length + 1,
