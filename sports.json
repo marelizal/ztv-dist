@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T22:27:16.848944+00:00",
+  "generatedAt": "2026-12-05T04:12:21.418844+00:00",
   "timezone": "UTC",
   "sources": {
     "la18": "https://la18hd.su/status.json",
@@ -7,9 +7,9 @@
   },
   "la18": {
     "source": "https://la18hd.su/status.json",
-    "checkedAt": "2026-12-04T22:27:15.789568+00:00",
-    "ok": 61,
-    "total": 61,
+    "checkedAt": "2026-12-05T04:12:20.644057+00:00",
+    "ok": 60,
+    "total": 60,
     "countries": {
       "LATINOAMERICA": [
         {
@@ -17,7 +17,7 @@
           "name": "ESPN",
           "enabled": true,
           "sourceActive": true,
-          "resolvedUrl": "https://am91cm5leq.fubo18.com:443/espn/mono.m3u8?token=cee419e9f01fa799eb9d3371d2322451816f925b-d1-1796440267-1796422267",
+          "resolvedUrl": "https://bmf0aw9u.fubo18.com:443/espn/mono.m3u8?token=63848110d415235fbee547ee257835e4286639e8-fc-1796460999-1796442999",
           "check": {
             "ok": true,
             "detail": "HTTP 200 ct='application/vnd.apple.mpegurl' m3u8=sí"
@@ -29,7 +29,7 @@
           "name": "ESPN 2",
           "enabled": true,
           "sourceActive": true,
-          "resolvedUrl": "https://c2f2zq.fubo18.com:443/espn2/mono.m3u8?token=f814941f281cd2e4b6e539221dbab980bb40e7fa-3e-1796440268-1796422268",
+          "resolvedUrl": "https://a2lja3m.fubo18.com:443/espn2/mono.m3u8?token=d236bceaf28c897ac967040ecb8b3e564c7d5579-fd-1796460999-1796442999",
           "check": {
             "ok": true,
             "detail": "HTTP 200 ct='application/vnd.apple.mpegurl' m3u8=sí"
@@ -41,7 +41,7 @@
           "name": "ESPN 3",
           "enabled": true,
           "sourceActive": true,
-          "resolvedUrl": "https://yxdlc29tzq.fubo18.com:443/espn3/mono.m3u8?token=b23bdec566502d5c7a931de87b1cec4f7bce914b-7c-1796440270-1796422270",
+          "resolvedUrl": "https://dglvz29s.fubo18.com:443/espn3/mono.m3u8?token=5a4ea7c329331c120b866450cd1b95d0b2218e00-42-1796461000-1796443000",
           "check": {
             "ok": true,
             "detail": "HTTP 200 ct='application/vnd.apple.mpegurl' m3u8=sí"
@@ -53,7 +53,7 @@
           "name": "ESPN 4",
           "enabled": true,
           "sourceActive": true,
-          "resolvedUrl": "https://a2lja3m.fubo18.com:443/espn4/mono.m3u8?token=32fc1b26369dcb4354a3676bf48568018a87f348-8f-1796440271-1796422271",
+          "resolvedUrl": "https://bgvnzw5k.fubo18.com:443/espn4/mono.m3u8?token=1ee085733c2f16b5a3f9bdb7e7a2d6bbec7623e7-34-1796461001-1796443001",
           "check": {
             "ok": true,
             "detail": "HTTP 200 ct='application/vnd.apple.mpegurl' m3u8=sí"
@@ -65,7 +65,7 @@
           "name": "ESPN 5",
           "enabled": true,
           "sourceActive": true,
-          "resolvedUrl": "https://b2ZmaWNpYWw.fubo18.com:443/espn5/mono.m3u8?token=1b1647f2e0223b5de58fcaeb870be3132593fd3c-ef-1796440272-1796422272",
+          "resolvedUrl": "https://y2fzdgxl.fubo18.com:443/espn5/mono.m3u8?token=de6339f07ec913e497a7361d2f31981740bf9634-84-1796461002-1796443002",
           "check": {
             "ok": true,
             "detail": "HTTP 200 ct='application/vnd.apple.mpegurl' m3u8=sí"
@@ -77,7 +77,7 @@
           "name": "ESPN 6",
           "enabled": true,
           "sourceActive": true,
-          "resolvedUrl": "https://ewvz.fubo18.com:443/espn6/mono.m3u8?token=e30a27460934278de6a3b925fcf991633ad23606-7f-1796440274-1796422274",
+          "resolvedUrl": "https://b2ZmaWNpYWw.fubo18.com:443/espn6/mono.m3u8?token=11d1163b5f1678b9925975f1c612016cc29fd2e5-3e-1796461002-1796443002",
           "check": {
             "ok": true,
             "detail": "HTTP 200 ct='application/vnd.apple.mpegurl' m3u8=sí"
@@ -89,7 +89,7 @@
           "name": "ESPN 7",
           "enabled": true,
           "sourceActive": true,
-          "resolvedUrl": "https://a2lja3m.fubo18.com:443/espn7/mono.m3u8?token=6fc896bb7204a956def05fedde15685d406cfa16-59-1796440275-1796422275",
+          "resolvedUrl": "https://dglvz29s.fubo18.com:443/espn7/mono.m3u8?token=cd17bbf44bd15b6137331800a53fa71cb47cd4cd-90-1796461003-1796443003",
           "check": {
             "ok": true,
             "detail": "HTTP 200 ct='application/vnd.apple.mpegurl' m3u8=sí"
@@ -101,7 +101,7 @@
           "name": "DSports",
           "enabled": true,
           "sourceActive": true,
-          "resolvedUrl": "https://ewvz.fubo18.com:443/dsports/mono.m3u8?token=633b11584d565bc7ef1e6c93785724eb09ea8184-a1-1796440276-1796422276",
+          "resolvedUrl": "https://b2ZmaWNpYWw.fubo18.com:443/dsports/mono.m3u8?token=b5fccff02ed98b9f25ae8c2f1bc9aad3e384221c-b7-1796461004-1796443004",
           "check": {
             "ok": true,
             "detail": "HTTP 200 ct='application/vnd.apple.mpegurl' m3u8=sí"
@@ -113,7 +113,7 @@
           "name": "DSports 2",
           "enabled": true,
           "sourceActive": true,
-          "resolvedUrl": "https://bmf0aw9u.fubo18.com:443/dsports2/mono.m3u8?token=99ed5fe06096ebb03effed6a3bbe62afc4e34fa2-6-1796440277-1796422277",
+          "resolvedUrl": "https://yxdlc29tzq.fubo18.com:443/dsports2/mono.m3u8?token=464d70199f5320da6c483d455381b1c1652c08e0-c-1796461005-1796443005",
           "check": {
             "ok": true,
             "detail": "HTTP 200 ct='application/vnd.apple.mpegurl' m3u8=sí"
@@ -125,7 +125,7 @@
           "name": "DSports Plus",
           "enabled": true,
           "sourceActive": true,
-          "resolvedUrl": "https://yxdlc29tzq.fubo18.com:443/dsportsplus/mono.m3u8?token=933cc34d661cf6f335b41d3c937c7aac7d6deb19-3f-1796440278-1796422278",
+          "resolvedUrl": "https://dw5pdgvk.fubo18.com:443/dsportsplus/mono.m3u8?token=b60bbaca88494351ea2df41a9a1a195a8b000f48-e7-1796461005-1796443005",
           "check": {
             "ok": true,
             "detail": "HTTP 200 ct='application/vnd.apple.mpegurl' m3u8=sí"
@@ -137,7 +137,7 @@
           "name": "ECDF LigaPro (eventos)",
           "enabled": true,
           "sourceActive": true,
-          "resolvedUrl": "https://a2lja3m.fubo18.com:443/ecdf_ligapro/mono.m3u8?token=63ae60857e80c25e895b52d85346604290974f39-c4-1796440279-1796422279",
+          "resolvedUrl": "https://a2lja3m.fubo18.com:443/ecdf_ligapro/mono.m3u8?token=fa6d4bf3a8e94b28bdcf722ae14e94163c462711-f9-1796461006-1796443006",
           "check": {
             "ok": true,
             "detail": "HTTP 200 ct='application/vnd.apple.mpegurl' m3u8=sí"
@@ -147,23 +147,11 @@
       ],
       "ARGENTINA": [
         {
-          "stream": "foxsports",
-          "name": "Fox Sports",
-          "enabled": true,
-          "sourceActive": true,
-          "resolvedUrl": "https://yxdlc29tzq.fubo18.com:443/foxsports/mono.m3u8?token=e4be88c6f1c93f2b01ba1df0ae5af430c933abfb-cb-1796440281-1796422281",
-          "check": {
-            "ok": true,
-            "detail": "HTTP 200 ct='application/vnd.apple.mpegurl' m3u8=sí"
-          },
-          "error": null
-        },
-        {
           "stream": "foxsports2",
           "name": "Fox Sports 2",
           "enabled": true,
           "sourceActive": true,
-          "resolvedUrl": "https://b2ZmaWNpYWw.fubo18.com:443/foxsports2/mono.m3u8?token=b5b1ddae8ff45173fa412cbb9cc7695d11ef5a94-d9-1796440282-1796422282",
+          "resolvedUrl": "https://bgvnzw5k.fubo18.com:443/foxsports2/mono.m3u8?token=b6f2bc3e5f16a3ff9044c6e9d9b72c32c6bb9cd6-c2-1796461007-1796443007",
           "check": {
             "ok": true,
             "detail": "HTTP 200 ct='application/vnd.apple.mpegurl' m3u8=sí"
@@ -175,7 +163,7 @@
           "name": "Fox Sports 3",
           "enabled": true,
           "sourceActive": true,
-          "resolvedUrl": "https://dglvz29s.fubo18.com:443/foxsports3/mono.m3u8?token=68dfecfb700c8f322836cee84dd765056d0289a2-e0-1796440283-1796422283",
+          "resolvedUrl": "https://am91cm5leq.fubo18.com:443/foxsports3/mono.m3u8?token=681207aac3a3761b69201354b937b74eba799d3d-b7-1796461008-1796443008",
           "check": {
             "ok": true,
             "detail": "HTTP 200 ct='application/vnd.apple.mpegurl' m3u8=sí"
@@ -187,7 +175,7 @@
           "name": "TNT Sports",
           "enabled": true,
           "sourceActive": true,
-          "resolvedUrl": "https://c2f2zq.fubo18.com:443/tntsports/mono.m3u8?token=2806e151ca3cf4dc5bfc41c6e3b95e74098ec205-e9-1796440284-1796422284",
+          "resolvedUrl": "https://b2ZmaWNpYWw.fubo18.com:443/tntsports/mono.m3u8?token=db081bd18a14e2e30c68c0c2e9e675df9ee8ae02-4e-1796461008-1796443008",
           "check": {
             "ok": true,
             "detail": "HTTP 200 ct='application/vnd.apple.mpegurl' m3u8=sí"
@@ -199,7 +187,7 @@
           "name": "ESPN Premium",
           "enabled": true,
           "sourceActive": true,
-          "resolvedUrl": "https://a2lja3m.fubo18.com:443/espnpremium/mono.m3u8?token=ca30fb606f23f60ecd9ee3ebe17519489536f7d5-d3-1796440285-1796422285",
+          "resolvedUrl": "https://am91cm5leq.fubo18.com:443/espnpremium/mono.m3u8?token=c95938b040685dab7c2ec57eaeb6c53d49d24e08-46-1796461009-1796443009",
           "check": {
             "ok": true,
             "detail": "HTTP 200 ct='application/vnd.apple.mpegurl' m3u8=sí"
@@ -211,7 +199,7 @@
           "name": "TyC Sports",
           "enabled": true,
           "sourceActive": true,
-          "resolvedUrl": "https://a2lja3m.fubo18.com:443/tycsports/mono.m3u8?token=baf569d1d995fcf8bc9a0e528f0b08904a999944-e4-1796440287-1796422287",
+          "resolvedUrl": "https://c2f2zq.fubo18.com:443/tycsports/mono.m3u8?token=f2f6fae9a716b7fc068b7920ba99c2dba52659eb-3c-1796461010-1796443010",
           "check": {
             "ok": true,
             "detail": "HTTP 200 ct='application/vnd.apple.mpegurl' m3u8=sí"
@@ -223,7 +211,7 @@
           "name": "TyC Sports Internacional (USA)",
           "enabled": true,
           "sourceActive": true,
-          "resolvedUrl": "https://bgvnzw5k.fubo18.com:443/tycinternacional/mono.m3u8?token=84c75dec8beeb99ef0bdc69b5db3f9f5e1e9f01c-a5-1796440288-1796422288",
+          "resolvedUrl": "https://am91cm5leq.fubo18.com:443/tycinternacional/mono.m3u8?token=cc0d4d8e2a9d485bab2362edbde3250518b1551a-45-1796461010-1796443010",
           "check": {
             "ok": true,
             "detail": "HTTP 200 ct='application/vnd.apple.mpegurl' m3u8=sí"
@@ -235,7 +223,7 @@
           "name": "Telefe",
           "enabled": true,
           "sourceActive": true,
-          "resolvedUrl": "https://b2ZmaWNpYWw.fubo18.com:443/telefe/mono.m3u8?token=ba751466873044ada6c21a46f66577eb373a3097-d5-1796440289-1796422289",
+          "resolvedUrl": "https://y2fzdgxl.fubo18.com:443/telefe/mono.m3u8?token=547173b0daad588a9ff4ec3c9902a7d66ddc4079-b0-1796461011-1796443011",
           "check": {
             "ok": true,
             "detail": "HTTP 200 ct='application/vnd.apple.mpegurl' m3u8=sí"
@@ -249,7 +237,7 @@
           "name": "Liga1 MAX",
           "enabled": true,
           "sourceActive": true,
-          "resolvedUrl": "https://ym9yzq.fubo18.com:443/liga1max/mono.m3u8?token=ad5ab2f2cd7b1446d45161f1b299150a04eda17f-34-1796440290-1796422290",
+          "resolvedUrl": "https://c2f2zq.fubo18.com:443/liga1max/mono.m3u8?token=b26b7b54642a9685bc1148da7478ff5100ab790b-a7-1796461012-1796443012",
           "check": {
             "ok": true,
             "detail": "HTTP 200 ct='application/vnd.apple.mpegurl' m3u8=sí"
@@ -261,7 +249,7 @@
           "name": "Movistar Deportes",
           "enabled": true,
           "sourceActive": true,
-          "resolvedUrl": "https://ym9yzq.fubo18.com:443/movistar/mono.m3u8?token=0a5676f91c51bc8a6f29881cbc65e31d2cce016c-ce-1796440291-1796422291",
+          "resolvedUrl": "https://bmf0aw9u.fubo18.com:443/movistar/mono.m3u8?token=ddc469045ff0b9520c85c8527bf878f331f788fb-10-1796461013-1796443013",
           "check": {
             "ok": true,
             "detail": "HTTP 200 ct='application/vnd.apple.mpegurl' m3u8=sí"
@@ -275,7 +263,7 @@
           "name": "Win Sports Plus",
           "enabled": true,
           "sourceActive": true,
-          "resolvedUrl": "https://bmf0aw9u.fubo18.com:443/winsportsplus/mono.m3u8?token=771e36692207764c1cfd69591d9c9006497f422f-54-1796440292-1796422292",
+          "resolvedUrl": "https://ym9yzq.fubo18.com:443/winsportsplus/mono.m3u8?token=fdd93845caabd93e746cb7535c0da880bd90cd6a-c2-1796461013-1796443013",
           "check": {
             "ok": true,
             "detail": "HTTP 200 ct='application/vnd.apple.mpegurl' m3u8=sí"
@@ -287,7 +275,7 @@
           "name": "Win Sports",
           "enabled": true,
           "sourceActive": true,
-          "resolvedUrl": "https://a2lja3m.fubo18.com:443/winsports/mono.m3u8?token=78137a10dd992e05578bb4102332ade528618668-a7-1796440293-1796422293",
+          "resolvedUrl": "https://a2lja3m.fubo18.com:443/winsports/mono.m3u8?token=65921ab18edb9b09e67031e29c290127bcb96be4-58-1796461014-1796443014",
           "check": {
             "ok": true,
             "detail": "HTTP 200 ct='application/vnd.apple.mpegurl' m3u8=sí"
@@ -301,7 +289,7 @@
           "name": "Fox Sports",
           "enabled": true,
           "sourceActive": true,
-          "resolvedUrl": "https://ym9yzq.fubo18.com:443/foxsportsmx/mono.m3u8?token=4cec65e8c4514b2463c27e8880d77d46c5be3254-90-1796440295-1796422295",
+          "resolvedUrl": "https://bgvnzw5k.fubo18.com:443/foxsportsmx/mono.m3u8?token=846e5d4a2232f77114570ed8fb0a66835dc41603-fe-1796461015-1796443015",
           "check": {
             "ok": true,
             "detail": "HTTP 200 ct='application/vnd.apple.mpegurl' m3u8=sí"
@@ -313,7 +301,7 @@
           "name": "Fox Sports 2",
           "enabled": true,
           "sourceActive": true,
-          "resolvedUrl": "https://ym9yzq.fubo18.com:443/foxsports2mx/mono.m3u8?token=a0a45250cbaeecabbb73867a5a302ac66f971168-e5-1796440296-1796422296",
+          "resolvedUrl": "https://dw5pdgvk.fubo18.com:443/foxsports2mx/mono.m3u8?token=d362341316b8d1d8cf999dcd7a742077d5fe9b79-60-1796461015-1796443015",
           "check": {
             "ok": true,
             "detail": "HTTP 200 ct='application/vnd.apple.mpegurl' m3u8=sí"
@@ -325,7 +313,7 @@
           "name": "Fox Sports Premium",
           "enabled": true,
           "sourceActive": true,
-          "resolvedUrl": "https://c2f2zq.fubo18.com:443/foxsportspremium/mono.m3u8?token=7c26b8af5c17ad4657c6257094a8a66ef0c97bbf-ab-1796440297-1796422297",
+          "resolvedUrl": "https://dglvz29s.fubo18.com:443/foxsportspremium/mono.m3u8?token=0517aa1c07a97a6cd996cdd852aeff8800f25772-2d-1796461016-1796443016",
           "check": {
             "ok": true,
             "detail": "HTTP 200 ct='application/vnd.apple.mpegurl' m3u8=sí"
@@ -337,7 +325,7 @@
           "name": "TUDN",
           "enabled": true,
           "sourceActive": true,
-          "resolvedUrl": "https://dglvz29s.fubo18.com:443/tudn_mx/mono.m3u8?token=10682b223f5bed1575933e864c7d8649d980836f-62-1796440298-1796422298",
+          "resolvedUrl": "https://ym9yzq.fubo18.com:443/tudn_mx/mono.m3u8?token=fef916d5e05035b213337753fa591c542bf5bf34-60-1796461017-1796443017",
           "check": {
             "ok": true,
             "detail": "HTTP 200 ct='application/vnd.apple.mpegurl' m3u8=sí"
@@ -349,7 +337,7 @@
           "name": "ESPN",
           "enabled": true,
           "sourceActive": true,
-          "resolvedUrl": "https://a2lja3m.fubo18.com:443/espnmx/mono.m3u8?token=2d45922bc86cd6504d6f9c48003c7f4ae5039afb-69-1796440299-1796422299",
+          "resolvedUrl": "https://c2f2zq.fubo18.com:443/espnmx/mono.m3u8?token=74d49c302efeec05e6a6f71f296a3f107a80623c-e1-1796461017-1796443017",
           "check": {
             "ok": true,
             "detail": "HTTP 200 ct='application/vnd.apple.mpegurl' m3u8=sí"
@@ -361,7 +349,7 @@
           "name": "ESPN 2",
           "enabled": true,
           "sourceActive": true,
-          "resolvedUrl": "https://c2f2zq.fubo18.com:443/espn2mx/mono.m3u8?token=0831b855967bc030063c57ed3ae5b0841edbf277-8f-1796440300-1796422300",
+          "resolvedUrl": "https://ym9yzq.fubo18.com:443/espn2mx/mono.m3u8?token=e01fe29ab9c9cb9dcda980c2a0709b920a717b0f-66-1796461018-1796443018",
           "check": {
             "ok": true,
             "detail": "HTTP 200 ct='application/vnd.apple.mpegurl' m3u8=sí"
@@ -373,7 +361,7 @@
           "name": "ESPN 3",
           "enabled": true,
           "sourceActive": true,
-          "resolvedUrl": "https://ym9yzq.fubo18.com:443/espn3mx/mono.m3u8?token=eda4d0e9c8fca60d029b21787b5e956471e72d13-3a-1796440301-1796422301",
+          "resolvedUrl": "https://bmf0aw9u.fubo18.com:443/espn3mx/mono.m3u8?token=15052ade559370d2294d3bcceccb656d302ff28f-18-1796461019-1796443019",
           "check": {
             "ok": true,
             "detail": "HTTP 200 ct='application/vnd.apple.mpegurl' m3u8=sí"
@@ -385,7 +373,7 @@
           "name": "ESPN 4",
           "enabled": true,
           "sourceActive": true,
-          "resolvedUrl": "https://dw5pdgvk.fubo18.com:443/espn4mx/mono.m3u8?token=1bbcdbae5aca26a086c987a45bece9e824c2ce02-71-1796440302-1796422302",
+          "resolvedUrl": "https://dglvz29s.fubo18.com:443/espn4mx/mono.m3u8?token=4dbf5ba078ae7f111167cbf63c44e724d343f56a-e2-1796461020-1796443020",
           "check": {
             "ok": true,
             "detail": "HTTP 200 ct='application/vnd.apple.mpegurl' m3u8=sí"
@@ -397,7 +385,7 @@
           "name": "Azteca 7",
           "enabled": true,
           "sourceActive": true,
-          "resolvedUrl": "https://b2ZmaWNpYWw.fubo18.com:443/azteca7/mono.m3u8?token=60f663b71d86a0ce1d44809fa90202202e865e73-70-1796440303-1796422303",
+          "resolvedUrl": "https://bmf0aw9u.fubo18.com:443/azteca7/mono.m3u8?token=e7ccef7b8e2d7a34790c6da9b9eeea7ea914515c-af-1796461020-1796443020",
           "check": {
             "ok": true,
             "detail": "HTTP 200 ct='application/vnd.apple.mpegurl' m3u8=sí"
@@ -409,7 +397,7 @@
           "name": "Canal 5",
           "enabled": true,
           "sourceActive": true,
-          "resolvedUrl": "https://ewvz.fubo18.com:443/canal5/mono.m3u8?token=50f3e7f4fe4afc2fb3531eed5e2f72cc733ce1f9-21-1796440304-1796422304",
+          "resolvedUrl": "https://b2ZmaWNpYWw.fubo18.com:443/canal5/mono.m3u8?token=e35b867b309704f114f030bae928ef01e102e63f-c3-1796461021-1796443021",
           "check": {
             "ok": true,
             "detail": "HTTP 200 ct='application/vnd.apple.mpegurl' m3u8=sí"
@@ -421,7 +409,7 @@
           "name": "Azteca Deportes",
           "enabled": true,
           "sourceActive": true,
-          "resolvedUrl": "https://ewvz.fubo18.com:443/azteca_deportes/mono.m3u8?token=0d437e564a60c35ca2f8abef11303fac9f914cd9-79-1796440305-1796422305",
+          "resolvedUrl": "https://y2fzdgxl.fubo18.com:443/azteca_deportes/mono.m3u8?token=7b934b73d7998444245ee92ab965979d62413e59-55-1796461022-1796443022",
           "check": {
             "ok": true,
             "detail": "HTTP 200 ct='application/vnd.apple.mpegurl' m3u8=sí"
@@ -435,7 +423,7 @@
           "name": "Fox Deportes",
           "enabled": true,
           "sourceActive": true,
-          "resolvedUrl": "https://dglvz29s.fubo18.com:443/foxdeportes/mono.m3u8?token=4455bf5c91f9cdd2c45ca4de683e612dd461db0c-1a-1796440307-1796422307",
+          "resolvedUrl": "https://ewvz.fubo18.com:443/foxdeportes/mono.m3u8?token=ffa432037db39c44408acc72e58f3a1646d6ecde-9f-1796461022-1796443022",
           "check": {
             "ok": true,
             "detail": "HTTP 200 ct='application/vnd.apple.mpegurl' m3u8=sí"
@@ -447,7 +435,7 @@
           "name": "ESPN Deportes",
           "enabled": true,
           "sourceActive": true,
-          "resolvedUrl": "https://b2ZmaWNpYWw.fubo18.com:443/espndeportes/mono.m3u8?token=04173a024036248f8db5de8027cbe9aca2b77ab1-5c-1796440308-1796422308",
+          "resolvedUrl": "https://a2lja3m.fubo18.com:443/espndeportes/mono.m3u8?token=3cfe82b74c59723e1699e07b10f26d5cf6801f10-ab-1796461023-1796443023",
           "check": {
             "ok": true,
             "detail": "HTTP 200 ct='application/vnd.apple.mpegurl' m3u8=sí"
@@ -459,7 +447,7 @@
           "name": "TUDN",
           "enabled": true,
           "sourceActive": true,
-          "resolvedUrl": "https://dw5pdgvk.fubo18.com:443/tudn/mono.m3u8?token=5f6e6d5b94208633080ab8d1f537383f766df4f2-39-1796440309-1796422309",
+          "resolvedUrl": "https://dw5pdgvk.fubo18.com:443/tudn/mono.m3u8?token=2fb83f71fd05091b5da8d1faaf0c74153b74d46c-64-1796461024-1796443024",
           "check": {
             "ok": true,
             "detail": "HTTP 200 ct='application/vnd.apple.mpegurl' m3u8=sí"
@@ -471,7 +459,7 @@
           "name": "Univisión",
           "enabled": true,
           "sourceActive": true,
-          "resolvedUrl": "https://ewvz.fubo18.com:443/univision/mono.m3u8?token=16ff9d42dd8c0eee4b36084edc6a2080b889346e-5f-1796440310-1796422310",
+          "resolvedUrl": "https://bmf0aw9u.fubo18.com:443/univision/mono.m3u8?token=b1a75f50944706bcdba51ba83fbdc28f227c4439-b0-1796461024-1796443024",
           "check": {
             "ok": true,
             "detail": "HTTP 200 ct='application/vnd.apple.mpegurl' m3u8=sí"
@@ -483,7 +471,7 @@
           "name": "Fox Sports 1",
           "enabled": true,
           "sourceActive": true,
-          "resolvedUrl": "https://dw5pdgvk.fubo18.com:443/foxsports1_usa/mono.m3u8?token=733518bbc98b52130d10fe4fde264e167cacf3da-98-1796440311-1796422311",
+          "resolvedUrl": "https://c2f2zq.fubo18.com:443/foxsports1_usa/mono.m3u8?token=1b9bc69ecceeb4ee0d9069d23cc821e4a3bd5a72-f5-1796461025-1796443025",
           "check": {
             "ok": true,
             "detail": "HTTP 200 ct='application/vnd.apple.mpegurl' m3u8=sí"
@@ -495,7 +483,7 @@
           "name": "Fox Sports 2",
           "enabled": true,
           "sourceActive": true,
-          "resolvedUrl": "https://b2ZmaWNpYWw.fubo18.com:443/foxsports2_usa/mono.m3u8?token=92259cb4b53a7f872962844d999d572da531a377-93-1796440312-1796422312",
+          "resolvedUrl": "https://dw5pdgvk.fubo18.com:443/foxsports2_usa/mono.m3u8?token=befcf2e9129c0b81c485f41c79f30e08f3f39757-d0-1796461026-1796443026",
           "check": {
             "ok": true,
             "detail": "HTTP 200 ct='application/vnd.apple.mpegurl' m3u8=sí"
@@ -507,7 +495,7 @@
           "name": "Universo",
           "enabled": true,
           "sourceActive": true,
-          "resolvedUrl": "https://y2fzdgxl.fubo18.com:443/universo/mono.m3u8?token=935a287a2d2bd620af7652f4091099a17715eedd-1c-1796440313-1796422313",
+          "resolvedUrl": "https://a2lja3m.fubo18.com:443/universo/mono.m3u8?token=150a466ba18ac0a65f18fc795d12f44bf4dcd4af-1d-1796461026-1796443026",
           "check": {
             "ok": true,
             "detail": "HTTP 200 ct='application/vnd.apple.mpegurl' m3u8=sí"
@@ -519,7 +507,7 @@
           "name": "BeIN Sports Español",
           "enabled": true,
           "sourceActive": true,
-          "resolvedUrl": "https://yxdlc29tzq.fubo18.com:443/beinsportes/mono.m3u8?token=043a26171897b02bd63d3e6671bb0cd7b3cf8fb0-7f-1796440314-1796422314",
+          "resolvedUrl": "https://ewvz.fubo18.com:443/beinsportes/mono.m3u8?token=90ddedb56d56b3791e72069618ba0473bfd68ed4-46-1796461027-1796443027",
           "check": {
             "ok": true,
             "detail": "HTTP 200 ct='application/vnd.apple.mpegurl' m3u8=sí"
@@ -531,7 +519,7 @@
           "name": "Unimás",
           "enabled": true,
           "sourceActive": true,
-          "resolvedUrl": "https://bmf0aw9u.fubo18.com:443/unimas/mono.m3u8?token=edb7fda22d5f471aca8a193cdd5fe01408db3759-1e-1796440315-1796422315",
+          "resolvedUrl": "https://bmf0aw9u.fubo18.com:443/unimas/mono.m3u8?token=8e49a02e95aaab10724684892102307aea543393-36-1796461028-1796443028",
           "check": {
             "ok": true,
             "detail": "HTTP 200 ct='application/vnd.apple.mpegurl' m3u8=sí"
@@ -543,7 +531,7 @@
           "name": "BeIN Sports Xtra Español",
           "enabled": true,
           "sourceActive": true,
-          "resolvedUrl": "https://bgvnzw5k.fubo18.com:443/beinsport_xtra_espanol/mono.m3u8?token=caf7842e826ccddaa643792492b54c93db6d1336-38-1796440316-1796422316",
+          "resolvedUrl": "https://dw5pdgvk.fubo18.com:443/beinsport_xtra_espanol/mono.m3u8?token=d148d91a810aca8e38467f6811c1b9fb3a1912df-e-1796461028-1796443028",
           "check": {
             "ok": true,
             "detail": "HTTP 200 ct='application/vnd.apple.mpegurl' m3u8=sí"
@@ -555,7 +543,7 @@
           "name": "ESPN",
           "enabled": true,
           "sourceActive": true,
-          "resolvedUrl": "https://c2f2zq.fubo18.com:443/espn_usa/mono.m3u8?token=04430e8ec9ab90a5537d90dc2d3ba1b57f633ec2-2e-1796440317-1796422317",
+          "resolvedUrl": "https://ewvz.fubo18.com:443/espn_usa/mono.m3u8?token=8c0a74c1dd02c7cb976bf4d20abba3a24aa528af-1a-1796461029-1796443029",
           "check": {
             "ok": true,
             "detail": "HTTP 200 ct='application/vnd.apple.mpegurl' m3u8=sí"
@@ -567,7 +555,7 @@
           "name": "ESPN2",
           "enabled": true,
           "sourceActive": true,
-          "resolvedUrl": "https://yxdlc29tzq.fubo18.com:443/espn2_usa/mono.m3u8?token=ab642c5d9115971830985ed2a98e76435dbe8aa9-36-1796440318-1796422318",
+          "resolvedUrl": "https://y2fzdgxl.fubo18.com:443/espn2_usa/mono.m3u8?token=0aa04f12f737f41294a997e4ecc6c960f0e83263-a3-1796461030-1796443030",
           "check": {
             "ok": true,
             "detail": "HTTP 200 ct='application/vnd.apple.mpegurl' m3u8=sí"
@@ -579,7 +567,7 @@
           "name": "USAnetwork",
           "enabled": true,
           "sourceActive": true,
-          "resolvedUrl": "https://dglvz29s.fubo18.com:443/usanetwork/mono.m3u8?token=4290285095bcf1f660794beada5b6d8bb0957e20-fc-1796440320-1796422320",
+          "resolvedUrl": "https://ym9yzq.fubo18.com:443/usanetwork/mono.m3u8?token=f2354ba33e70f7dc2532a844ad4e8fa0fba7c7e4-7a-1796461030-1796443030",
           "check": {
             "ok": true,
             "detail": "HTTP 200 ct='application/vnd.apple.mpegurl' m3u8=sí"
@@ -591,7 +579,7 @@
           "name": "Telemundo",
           "enabled": true,
           "sourceActive": true,
-          "resolvedUrl": "https://ewvz.fubo18.com:443/telemundo/mono.m3u8?token=bbaea6290703c2a362889cfc551db1604f0058f0-bd-1796440321-1796422321",
+          "resolvedUrl": "https://yxdlc29tzq.fubo18.com:443/telemundo/mono.m3u8?token=88d0533b785d39c5a11f1ba21df2c0fe0c8db929-ef-1796461031-1796443031",
           "check": {
             "ok": true,
             "detail": "HTTP 200 ct='application/vnd.apple.mpegurl' m3u8=sí"
@@ -605,7 +593,7 @@
           "name": "Premiere 1",
           "enabled": true,
           "sourceActive": true,
-          "resolvedUrl": "https://y2fzdgxl.fubo18.com:443/premiere1/mono.m3u8?token=0dfb4503161b0c6ca210459c37377b630cbc2775-4b-1796440322-1796422322",
+          "resolvedUrl": "https://am91cm5leq.fubo18.com:443/premiere1/mono.m3u8?token=ed28dfe4d82f8aaa86d9f8f9d199c9669a7bd461-ee-1796461032-1796443032",
           "check": {
             "ok": true,
             "detail": "HTTP 200 ct='application/vnd.apple.mpegurl' m3u8=sí"
@@ -617,7 +605,7 @@
           "name": "Premiere 2",
           "enabled": true,
           "sourceActive": true,
-          "resolvedUrl": "https://ewvz.fubo18.com:443/premiere2/mono.m3u8?token=a4cdf515d0d210fa0ba1fb32a6bed5e091e09f0d-5f-1796440323-1796422323",
+          "resolvedUrl": "https://yxdlc29tzq.fubo18.com:443/premiere2/mono.m3u8?token=2ab118459e224164fb574a9f9a35ce6b8b156b17-b3-1796461032-1796443032",
           "check": {
             "ok": true,
             "detail": "HTTP 200 ct='application/vnd.apple.mpegurl' m3u8=sí"
@@ -629,7 +617,7 @@
           "name": "Premiere 3",
           "enabled": true,
           "sourceActive": true,
-          "resolvedUrl": "https://bmf0aw9u.fubo18.com:443/premiere3/mono.m3u8?token=d86e8c9f9b5c64fbfe0e625c466d0364a830e701-d7-1796440324-1796422324",
+          "resolvedUrl": "https://b2ZmaWNpYWw.fubo18.com:443/premiere3/mono.m3u8?token=f8ddbdf13717be1b21440d25a86b36923740ae8c-c3-1796461033-1796443033",
           "check": {
             "ok": true,
             "detail": "HTTP 200 ct='application/vnd.apple.mpegurl' m3u8=sí"
@@ -641,7 +629,7 @@
           "name": "Premiere 4",
           "enabled": true,
           "sourceActive": true,
-          "resolvedUrl": "https://yxdlc29tzq.fubo18.com:443/premiere4/mono.m3u8?token=f62c668826768a7698d175d2c3e068e83146e14c-aa-1796440325-1796422325",
+          "resolvedUrl": "https://dw5pdgvk.fubo18.com:443/premiere4/mono.m3u8?token=1f8e1d9c70a74e4d6e89c1553647c800c2ed9614-15-1796461034-1796443034",
           "check": {
             "ok": true,
             "detail": "HTTP 200 ct='application/vnd.apple.mpegurl' m3u8=sí"
@@ -653,7 +641,7 @@
           "name": "Premiere 5",
           "enabled": true,
           "sourceActive": true,
-          "resolvedUrl": "https://ym9yzq.fubo18.com:443/premiere5/mono.m3u8?token=263edd5d9c2d240ec77903e8b9b7545cf15ea9bd-6f-1796440326-1796422326",
+          "resolvedUrl": "https://yxdlc29tzq.fubo18.com:443/premiere5/mono.m3u8?token=9acfad50555e05d567af0bd18bd6b37875f9edaa-cc-1796461034-1796443034",
           "check": {
             "ok": true,
             "detail": "HTTP 200 ct='application/vnd.apple.mpegurl' m3u8=sí"
@@ -665,7 +653,7 @@
           "name": "Premiere 6",
           "enabled": true,
           "sourceActive": true,
-          "resolvedUrl": "https://bgvnzw5k.fubo18.com:443/premiere6/mono.m3u8?token=1208c867bb8d5ad91f0fa569e39ff73caf94fec9-47-1796440327-1796422327",
+          "resolvedUrl": "https://ewvz.fubo18.com:443/premiere6/mono.m3u8?token=84c06bf2c0cf1cba9febc985b0e987b15adb56a9-6d-1796461035-1796443035",
           "check": {
             "ok": true,
             "detail": "HTTP 200 ct='application/vnd.apple.mpegurl' m3u8=sí"
@@ -677,7 +665,7 @@
           "name": "Premiere 7",
           "enabled": true,
           "sourceActive": true,
-          "resolvedUrl": "https://y2fzdgxl.fubo18.com:443/premiere7/mono.m3u8?token=d670e96812562b194f0e25f23c40a0eb8070ac52-e0-1796440328-1796422328",
+          "resolvedUrl": "https://am91cm5leq.fubo18.com:443/premiere7/mono.m3u8?token=c5ecd149bef5739cfc1521ddecda31777477e7bb-49-1796461036-1796443036",
           "check": {
             "ok": true,
             "detail": "HTTP 200 ct='application/vnd.apple.mpegurl' m3u8=sí"
@@ -689,7 +677,7 @@
           "name": "Premiere 8",
           "enabled": true,
           "sourceActive": true,
-          "resolvedUrl": "https://dw5pdgvk.fubo18.com:443/premiere8/mono.m3u8?token=1c5f203fc55d438d89f996b6da4a1c558d6e42cd-9e-1796440329-1796422329",
+          "resolvedUrl": "https://c2f2zq.fubo18.com:443/premiere8/mono.m3u8?token=661fa7457cb81e67137757d82bd825d79634c4c5-a-1796461036-1796443036",
           "check": {
             "ok": true,
             "detail": "HTTP 200 ct='application/vnd.apple.mpegurl' m3u8=sí"
@@ -701,7 +689,7 @@
           "name": "Sportv",
           "enabled": true,
           "sourceActive": true,
-          "resolvedUrl": "https://y2fzdgxl.fubo18.com:443/sportv/mono.m3u8?token=0f911bcbd6c0a7bef8742d93de863062a1009d45-7c-1796440330-1796422330",
+          "resolvedUrl": "https://ym9yzq.fubo18.com:443/sportv/mono.m3u8?token=f2ed1086008be26331e6acdb8616382256fd1bbe-41-1796461037-1796443037",
           "check": {
             "ok": true,
             "detail": "HTTP 200 ct='application/vnd.apple.mpegurl' m3u8=sí"
@@ -713,7 +701,7 @@
           "name": "Sportv 2",
           "enabled": true,
           "sourceActive": true,
-          "resolvedUrl": "https://bmf0aw9u.fubo18.com:443/sportv2/mono.m3u8?token=752048f0daa84cfcc379000a81a71065d9f4e87e-0-1796440331-1796422331",
+          "resolvedUrl": "https://ewvz.fubo18.com:443/sportv2/mono.m3u8?token=98096d3d82bcf404397563bcd7864e04fd6b223a-3a-1796461038-1796443038",
           "check": {
             "ok": true,
             "detail": "HTTP 200 ct='application/vnd.apple.mpegurl' m3u8=sí"
@@ -725,7 +713,7 @@
           "name": "Sportv 3",
           "enabled": true,
           "sourceActive": true,
-          "resolvedUrl": "https://dw5pdgvk.fubo18.com:443/sportv3/mono.m3u8?token=4cad6a2b4528046ce06bd28ad3e07461ce332028-85-1796440332-1796422332",
+          "resolvedUrl": "https://c2f2zq.fubo18.com:443/sportv3/mono.m3u8?token=00cc0f47cff80f3c9321b530033e7d1093ebf860-58-1796461038-1796443038",
           "check": {
             "ok": true,
             "detail": "HTTP 200 ct='application/vnd.apple.mpegurl' m3u8=sí"
@@ -739,7 +727,7 @@
           "name": "ESPN 1 NL",
           "enabled": true,
           "sourceActive": true,
-          "resolvedUrl": "https://c2f2zq.fubo18.com:443/espn1_nl/mono.m3u8?token=051c7bc4604ea5498163d78744d140eaafb408e7-e7-1796440334-1796422334",
+          "resolvedUrl": "https://bmf0aw9u.fubo18.com:443/espn1_nl/mono.m3u8?token=67e6f2560207ce843a81952a26503fba831eff99-b7-1796461039-1796443039",
           "check": {
             "ok": true,
             "detail": "HTTP 200 ct='application/vnd.apple.mpegurl' m3u8=sí"
@@ -751,7 +739,7 @@
           "name": "ESPN 2 NL",
           "enabled": true,
           "sourceActive": true,
-          "resolvedUrl": "https://dglvz29s.fubo18.com:443/espn2_nl/mono.m3u8?token=67bbcd7b2885609144c0e9b65754d771923c9e14-ce-1796440335-1796422335",
+          "resolvedUrl": "https://ym9yzq.fubo18.com:443/espn2_nl/mono.m3u8?token=209c3c7c07a520cc96066a5d77f228dd1bb43635-d-1796461040-1796443040",
           "check": {
             "ok": true,
             "detail": "HTTP 200 ct='application/vnd.apple.mpegurl' m3u8=sí"
@@ -763,7 +751,7 @@
   },
   "tvlibre": {
     "source": "https://tvlibre.st/agenda/",
-    "fetchedAt": "2026-12-04T22:27:16.848925+00:00",
+    "fetchedAt": "2026-12-05T04:12:21.418822+00:00",
     "date": "Agenda - Viernes 4 de Diciembre de 2026",
     "count": 4,
     "events": [
