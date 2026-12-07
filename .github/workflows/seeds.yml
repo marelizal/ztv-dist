@@ -2,17 +2,16 @@ name: seeds
 
 on:
   schedule:
-    # Corre cada 30 min; el script solo acuña si el pool está por vencer
-    # o le faltan semillas (refresh-before-hours / min-pool).
-    - cron: "7,37 * * * *"
+    # Corre cada 20 min: valida/renueva pool antes de quedarnos sin sesión.
+    - cron: "*/20 * * * *"
   workflow_dispatch:
     inputs:
       count:
-        description: "Semillas nuevas a acuñar"
+        description: "Semillas nuevas a acuñar (fallback mint)"
         required: false
         default: "30"
       force:
-        description: "Acuñar aunque el pool esté sano"
+        description: "Forzar ejecución aunque el pool parezca sano"
         required: false
         type: boolean
         default: false
@@ -25,9 +24,9 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  mint:
+  refresh:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 25
     steps:
       - name: Codigo
         uses: actions/checkout@v4
@@ -38,36 +37,43 @@ jobs:
           ref: seeds
           path: pool
 
-      - name: Decidir si hace falta acuñar
+      - name: Decidir si hace falta refrescar
         id: decide
         shell: bash
         env:
           FORCE: ${{ inputs.force && '1' || '' }}
+          EVENT_NAME: ${{ github.event_name }}
         run: |
           if [ "$FORCE" = "1" ]; then
-            echo "needs_mint=true" >> "$GITHUB_OUTPUT"
-            echo "force=true; acuño sin mirar el pool"
+            echo "needs_refresh=true" >> "$GITHUB_OUTPUT"
+            echo "force=true; refresco sin mirar el pool"
+            exit 0
+          fi
+          # En schedule siempre validamos: las semillas pueden morir antes de expirar (portal200001).
+          if [ "$EVENT_NAME" = "schedule" ]; then
+            echo "needs_refresh=true" >> "$GITHUB_OUTPUT"
+            echo "schedule: validar/cosechar semillas activas para evitar quedarnos sin sesión"
             exit 0
           fi
           set +e
-          node tools/mint-seeds.js --check-only --count "${{ inputs.count || '30' }}" --ttl-hours 8 --refresh-before-hours 1.5 --pool pool/seeds.json --out pool/seeds.json
+          node tools/mint-seeds.js --check-only --count "${{ inputs.count || '30' }}" --ttl-hours 8 --refresh-before-hours 2 --min-pool 10 --pool pool/seeds.json --out pool/seeds.json
           code=$?
           if [ "$code" -eq 0 ]; then
-            echo "needs_mint=false" >> "$GITHUB_OUTPUT"
-            echo "pool sano; no hace falta acuñar"
+            echo "needs_refresh=false" >> "$GITHUB_OUTPUT"
+            echo "pool sano; no hace falta refrescar"
             exit 0
           elif [ "$code" -eq 10 ]; then
-            echo "needs_mint=true" >> "$GITHUB_OUTPUT"
-            echo "pool por vencer o incompleto; hace falta acuñar"
+            echo "needs_refresh=true" >> "$GITHUB_OUTPUT"
+            echo "pool por vencer o incompleto; hace falta refrescar"
             exit 0
           else
-            echo "needs_mint=true" >> "$GITHUB_OUTPUT"
-            echo "check devolvió $code; acuño por seguridad"
+            echo "needs_refresh=true" >> "$GITHUB_OUTPUT"
+            echo "check devolvió $code; refresco por seguridad"
             exit 0
           fi
 
-      - name: Conectar Cloudflare WARP (evita bloqueo de IP datacenter de Azure)
-        if: steps.decide.outputs.needs_mint == 'true'
+      - name: Conectar Cloudflare WARP (ayuda al mint y evita bloqueo por IP datacenter)
+        if: steps.decide.outputs.needs_refresh == 'true'
         uses: fscarmen/warp-on-actions@v1.4
         with:
           mode: wireguard
@@ -75,22 +81,39 @@ jobs:
         continue-on-error: true
 
       - name: Verificar IP de salida
-        if: steps.decide.outputs.needs_mint == 'true'
+        if: steps.decide.outputs.needs_refresh == 'true'
         run: |
-          curl -s https://cloudflare.com/cdn-cgi/trace || true
+          curl -s --max-time 15 https://cloudflare.com/cdn-cgi/trace || true
 
-      - name: Acunar semillas
-        if: steps.decide.outputs.needs_mint == 'true'
+      - name: Cosechar y validar semillas activas (fuentes externas + pool actual)
+        if: steps.decide.outputs.needs_refresh == 'true'
+        shell: bash
+        env:
+          ZTV_SEED_SOURCES: "https://raw.githubusercontent.com/germanjh/data-sync/seeds/seeds.json https://raw.githubusercontent.com/rsanjuan87/xutv/seeds/seeds.json https://raw.githubusercontent.com/cristianco7/XUPER-HYDRA-PORT-WEBOS/seeds/seeds.json https://raw.githubusercontent.com/marelizal/ztv-dist/seeds/seeds.json"
+        run: |
+          node tools/harvest-seeds.js --pool pool/seeds.json --out pool/seeds.json --concurrency 12 --timeout-ms 15000 --ttl-hours 8 --max 200 --soft-fail
+
+      - name: Acuñar semillas nuevas (fallback si el pool sigue bajo)
+        if: steps.decide.outputs.needs_refresh == 'true'
+        shell: bash
         env:
           FORCE: ${{ inputs.force && '1' || '' }}
-        shell: bash
         run: |
+          # Solo acuña si quedaron pocas semillas activas tras la cosecha.
+          set +e
+          node tools/mint-seeds.js --check-only --count "${{ inputs.count || '30' }}" --ttl-hours 8 --refresh-before-hours 2 --min-pool 10 --pool pool/seeds.json --out pool/seeds.json
+          code=$?
+          set -e
+          if [ "$code" -eq 0 ] && [ "$FORCE" != "1" ]; then
+            echo "pool suficiente tras cosecha; no acuño"
+            exit 0
+          fi
           FORCE_FLAG=""
           [ "$FORCE" = "1" ] && FORCE_FLAG="--force"
-          node tools/mint-seeds.js --count "${{ inputs.count || '30' }}" --ttl-hours 8 --refresh-before-hours 1.5 --pool pool/seeds.json --out pool/seeds.json $FORCE_FLAG --soft-fail
+          node tools/mint-seeds.js --count "${{ inputs.count || '30' }}" --ttl-hours 8 --refresh-before-hours 2 --min-pool 10 --pool pool/seeds.json --out pool/seeds.json $FORCE_FLAG --soft-fail
 
-      - name: Publicar pool (plano como Hydra)
-        if: steps.decide.outputs.needs_mint == 'true'
+      - name: Publicar pool (rama seeds)
+        if: steps.decide.outputs.needs_refresh == 'true'
         working-directory: pool
         run: |
           git config user.name "ztvsm-seeds"
