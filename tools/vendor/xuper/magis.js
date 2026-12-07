@@ -36,9 +36,9 @@ var crypto = require("crypto"),
   SLB_TTL = 3e5,
   SEED_URL =
     process.env.ZTV_SEEDS_URL ||
-    "https://raw.githubusercontent.com/cristianco7/XUPER-HYDRA-PORT-WEBOS/seeds/seeds.json",
+    "https://raw.githubusercontent.com/marelizal/ztv-dist/seeds/seeds.json",
   SEED_BACKUP_URL =
-    "https://raw.githubusercontent.com/cristianco7/XUPER-HYDRA-PORT-WEBOS/seeds/seeds.json",
+    "https://raw.githubusercontent.com/germanjh/data-sync/seeds/seeds.json",
   SEED_FILE = "/tmp/ztvsm-seeds.json",
   SEED_DEAD_FILE = "/tmp/ztvsm-seeds-dead.json",
   /* Respaldo local de semillas: ultimo recurso cuando fallan TODOS los pools
