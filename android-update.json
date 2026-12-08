@@ -1,7 +1,7 @@
 {
-  "versionCode": 49,
-  "versionName": "1.4.41",
-  "apk": "https://raw.githubusercontent.com/marelizal/ztv-dist/main/releases/Z-1.4.41.apk",
-  "sha256": "4bbeb86ae258f272f1da1d6d4d9d486705594bb5ea01f89ecac60985e9b9e9e3",
-  "notes": "Se corrigió la reproducción de algunos canales en vivo que se cortaban después de un tiempo. Actualizá y volvé a probarlos."
+  "versionCode": 50,
+  "versionName": "1.4.42",
+  "apk": "https://raw.githubusercontent.com/marelizal/ztv-dist/main/releases/Z-1.4.42.apk",
+  "sha256": "18b6dafd018ba069d8fdbc91122370c4ebbbbde817a6f61739f74d4682c5ed6d",
+  "notes": "Los canales de deportes ahora están dentro de TV en vivo. Se quitó la sección separada de deportes. Actualizá y buscalos ahí."
 }
