@@ -23,10 +23,14 @@ node tools/harvest-seeds.js \
   --max 200 \
   --soft-fail
 
-# 2) Intento opcional de acuñar nuevas (puede fallar si el portal bloquea esta IP/región).
-echo
-echo "Intentando acuñar semillas nuevas (opcional)..."
-node tools/mint-seeds.js --count "${COUNT:-30}" --ttl-hours 8 --refresh-before-hours 2 --min-pool 10 --pool seeds.json --out seeds.json --soft-fail || true
+# 2) Acuñar semillas nuevas (opcional; MINT_COUNT=0 lo saltea; puede fallar si el portal bloquea esta IP/región).
+#    mint-seeds.js hace merge() con el pool ya validado por harvest-seeds.js, no pisa lo que funciona.
+MINT_COUNT="${MINT_COUNT:-${COUNT:-30}}"
+if [ "$MINT_COUNT" != "0" ]; then
+  echo
+  echo "Acuñando hasta $MINT_COUNT semillas nuevas (opcional)..."
+  node tools/mint-seeds.js --count "$MINT_COUNT" --ttl-hours 8 --refresh-before-hours 2 --min-pool 10 --pool seeds.json --out seeds.json --soft-fail || true
+fi
 
 echo
 echo "Publicando pool a GitHub (rama seeds)..."

@@ -22,13 +22,20 @@ var CHECK_ONLY = process.argv.indexOf("--check-only") !== -1;
 var POOL_FILE = path.resolve(arg("pool", path.join(__dirname, "..", "dist", "seeds", "seeds.json")));
 var OUT_FILE = path.resolve(arg("out", POOL_FILE));
 
-/* magis.js guarda su pool en /tmp; en un proceso nuevo queremos empezar limpio
-   para no confundir semillas viejas con la activación real que vamos a probar. */
-["/tmp/ztvsm-seeds.json", "/tmp/ztvsm-seeds-dead.json", "/tmp/xuper-seeds.json", "/tmp/xuper-seeds-dead.json"].forEach(function (f) {
+/* Si magis.js guarda su pool local bajo TMPDIR, en un proceso nuevo queremos
+   empezar limpio para no confundir semillas viejas con la activación real.
+   Nunca usar /tmp ni /var/tmp: se honra TMPDIR o ~/.local/tmp y solo se
+   borran los archivos propios del pool (ztvsm/xuper) de esa carpeta. */
+var TMP_DIR = process.env.TMPDIR || path.join(require("os").homedir(), ".local", "tmp");
+try { fs.mkdirSync(TMP_DIR, { recursive: true }); } catch (e) {}
+["ztvsm-seeds.json", "ztvsm-seeds-dead.json", "xuper-seeds.json", "xuper-seeds-dead.json"].forEach(function (name) {
   try {
-    fs.unlinkSync(f);
+    fs.unlinkSync(path.join(TMP_DIR, name));
   } catch (e) {}
 });
+process.env.TMPDIR = TMP_DIR;
+process.env.ZTV_SEEDS_FILE = process.env.ZTV_SEEDS_FILE || path.join(TMP_DIR, "ztvsm-seeds.json");
+process.env.ZTV_SEEDS_DEAD_FILE = process.env.ZTV_SEEDS_DEAD_FILE || path.join(TMP_DIR, "ztvsm-seeds-dead.json");
 
 /* Pool local/plano: el acuñador trabaja con el archivo del pool. */
 process.env.ZTV_SEEDS_USE_LOCAL = "1";

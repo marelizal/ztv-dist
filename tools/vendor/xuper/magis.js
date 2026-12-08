@@ -39,8 +39,8 @@ var crypto = require("crypto"),
     "https://raw.githubusercontent.com/marelizal/ztv-dist/seeds/seeds.json",
   SEED_BACKUP_URL =
     "https://raw.githubusercontent.com/germanjh/data-sync/seeds/seeds.json",
-  SEED_FILE = "/tmp/ztvsm-seeds.json",
-  SEED_DEAD_FILE = "/tmp/ztvsm-seeds-dead.json",
+  SEED_FILE = process.env.ZTV_SEEDS_FILE || "/tmp/ztvsm-seeds.json",
+  SEED_DEAD_FILE = process.env.ZTV_SEEDS_DEAD_FILE || "/tmp/ztvsm-seeds-dead.json",
   /* Respaldo local de semillas: ultimo recurso cuando fallan TODOS los pools
      remotos. En la TV viaja cifrado en `vendor/seeds-fallback.json` (lo arma
      `scripts/build-webos.mjs`); en dev se puede apuntar a cualquier archivo
