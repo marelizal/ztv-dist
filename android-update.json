@@ -1,7 +1,7 @@
 {
-  "versionCode": 48,
-  "versionName": "1.4.40",
-  "apk": "https://raw.githubusercontent.com/marelizal/ztv-dist/main/releases/Z-1.4.40.apk",
-  "sha256": "8164228a76d4d4f684d6204eca0e36c04787fffc6118253d2763aede56bc8640",
-  "notes": "Se corrigió la reproducción de algunos canales en vivo que no se veían. Actualizá y volvé a probarlos."
+  "versionCode": 49,
+  "versionName": "1.4.41",
+  "apk": "https://raw.githubusercontent.com/marelizal/ztv-dist/main/releases/Z-1.4.41.apk",
+  "sha256": "4bbeb86ae258f272f1da1d6d4d9d486705594bb5ea01f89ecac60985e9b9e9e3",
+  "notes": "Se corrigió la reproducción de algunos canales en vivo que se cortaban después de un tiempo. Actualizá y volvé a probarlos."
 }
