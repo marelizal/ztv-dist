@@ -93,7 +93,7 @@ function dohQuery(e, n, r) {
       headers: {
         accept: "application/dns-json",
         host: n.sni,
-        "User-Agent": "ZTV/webOS",
+        "User-Agent": "XuperTV/webOS",
       },
     },
     function (e) {

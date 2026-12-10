@@ -7,8 +7,17 @@ var crypto = require("crypto"),
   path = require("path"),
   dnsx = require("./dnsx"),
   upstream = require("./upstream"),
-  KEY_HEX = "e7af1ed7de1ffddd7bd3fe37ebdffde9ef3fe1ae39edfeb8",
+  moviezone = (function () {
+    try {
+      return require("./moviezone");
+    } catch (e) {
+      return null;
+    }
+  })(),
+  KEY_HEX = "db5ddfdb869cff5e1beffe1cd37fdadb4f7fdfcdde69dd5b",
   HOSTS = [
+    "edastu.udigkkrc.com",
+    "brkhzs.udigkkrc.com",
     "mptec.dhkrxuzcy.com",
     "ftmrmy.jdfey0cd.com",
     "fuxok.nguvmqhpk.com",
@@ -20,9 +29,10 @@ var crypto = require("crypto"),
   ],
   PORTAL_CODE = "masnew",
   APP_ID = "com.android.msandroid",
-  APK_VERSION = "49902",
-  SPKG_VER = "2024-09-10 06:25:30_33_13_",
-  APK_VER_HEADER = "43404",
+  APK_VERSION = "49920",
+  SPKG_VER = "2024-12-06 10:43:45_33_13_",
+  APK_VER_HEADER = "49920",
+  CLIENT_META_SALT = "213f24ac-14b7-4c03-a209-383ead1b014f",
   USER_AGENT = "okhttp/3.12.12",
   CONTENT_TYPE = "application/json;charset=utf-8",
   SNTOKEN_SALT = "ntFT65w6itH!lHCPw7D=@qnsFC5adD28",
@@ -34,20 +44,23 @@ var crypto = require("crypto"),
   TREE_TTL = 6e5,
   SEARCH_TTL = 18e4,
   SLB_TTL = 3e5,
+  KINO_SEED_URL = "https://x.xkplugins.site/seed",
+  KINO_BEARER_DEFAULT = "UPdTgzYTsjit9K1MvT_KbCMnXOLOXeeWn3fYzluESfY",
+  KINO_BEARER_FILE = "/tmp/xuper-bearer.json",
   SEED_URL =
     process.env.ZTV_SEEDS_URL ||
     "https://raw.githubusercontent.com/marelizal/ztv-dist/seeds/seeds.json",
   SEED_BACKUP_URL =
+    process.env.ZTV_SEEDS_BACKUP_URL ||
     "https://raw.githubusercontent.com/germanjh/data-sync/seeds/seeds.json",
   SEED_FILE = process.env.ZTV_SEEDS_FILE || "/tmp/ztvsm-seeds.json",
   SEED_DEAD_FILE = process.env.ZTV_SEEDS_DEAD_FILE || "/tmp/ztvsm-seeds-dead.json",
-  /* Respaldo local de semillas: ultimo recurso cuando fallan TODOS los pools
-     remotos. En la TV viaja cifrado en `vendor/seeds-fallback.json` (lo arma
-     `scripts/build-webos.mjs`); en dev se puede apuntar a cualquier archivo
-     con `ZTV_SEEDS_FALLBACK_FILE`. */
   SEED_FALLBACK_FILE =
     process.env.ZTV_SEEDS_FALLBACK_FILE ||
     path.join(__dirname, "seeds-fallback.json"),
+  SHARED_EMAIL = "kinoplayer@outlook.es",
+  SHARED_PASSWORD_SALT = "cloudstream",
+  SHARED_PASSWORD_RAW = "Cris2337677",
   SEED_MAX = 200,
   SEED_MIN_LIFE_MS = 3e5,
   SEED_RESCUE_ROUNDS = 3,
@@ -205,6 +218,7 @@ var session = {
   busy: !1,
   seed: null,
   usesSeed: !1,
+  isShared: !1,
   at: 0,
   /* Último motivo por el que falló la activación real del dispositivo.
      Se muestra en Diagnóstico para saber si el portal rechazó v8/active. */
@@ -219,7 +233,8 @@ function resetSessionAfterLiveFailure() {
     (session.usesSeed = !1),
     (session.at = 0),
     (session.lastError = ""),
-    (liveResolveCache = {}));
+    (liveResolveCache = {}),
+    clearStoredSession());
 }
 var queue = [],
   fastQueue = [],
@@ -282,39 +297,10 @@ function deviceDict() {
   );
 }
 var preferredHost = "",
-  /* El portal puede tardar bastante en las consultas de live (getLiveData con
-     muchas paginas): 6 s cortaba antes de tiempo. 15 s deja margen sin
-     alargar la espera cuando el host esta caido. */
-  HOST_TIMEOUT = 15e3,
+  HOST_TIMEOUT = 6e3,
   HOST_HEDGE = 1500,
   HTTP_FALLBACK_DELAY = 1200;
-/* Relay del portal (servidor central). Cuando esta configurado, TODAS las
-   llamadas al portal salen por el relay: el portal rechaza la activacion
-   anonima segun la region de la IP (portal100024) y el navegador no puede
-   hablarlo (CORS), asi que el relay es la unica via que funciona en todas las
-   regiones. El cuerpo ya va cifrado (3DES): el relay solo reenvia bytes y no
-   ve la sesion. */
-var PORTAL_RELAY = String(process.env.ZTV_PORTAL_RELAY || "").trim();
-var RELAY_HOST = "",
-  RELAY_PORT = 443,
-  RELAY_HTTP = !1;
-if (PORTAL_RELAY) {
-  try {
-    var relayUrl = url.parse(
-      PORTAL_RELAY.indexOf("://") === -1 ? "https://" + PORTAL_RELAY : PORTAL_RELAY
-    );
-    RELAY_HOST = relayUrl.hostname || "";
-    RELAY_PORT = relayUrl.port ? Number(relayUrl.port) : 443;
-    RELAY_HTTP = "http:" === relayUrl.protocol;
-    if (!RELAY_HOST) PORTAL_RELAY = "";
-  } catch (e) {
-    PORTAL_RELAY = "";
-  }
-}
-if (PORTAL_RELAY)
-  console.log("[magis] portal via relay: " + PORTAL_RELAY);
 function hostOrder() {
-  if (PORTAL_RELAY) return [RELAY_HOST];
   var e = [];
   preferredHost && e.push(preferredHost);
   for (var r = 0; r < HOSTS.length; r++)
@@ -350,27 +336,53 @@ function post(e, r, t) {
       a < s.length ||
       (o <= 0 && c(l || new Error(e + ": el portal no respondió")));
   }
+  function randomUuidV4() {
+    var b = crypto.randomBytes(16),
+      hex = [],
+      idx;
+    b[6] = (b[6] & 15) | 64;
+    b[8] = (b[8] & 63) | 128;
+    for (idx = 0; idx < 16; idx++) {
+      hex.push((b[idx] < 16 ? "0" : "") + b[idx].toString(16));
+    }
+    return (
+      hex.slice(0, 4).join("") +
+      "-" +
+      hex.slice(4, 6).join("") +
+      "-" +
+      hex.slice(6, 8).join("") +
+      "-" +
+      hex.slice(8, 10).join("") +
+      "-" +
+      hex.slice(10, 16).join("")
+    );
+  }
   function m(r, t, s) {
     var a = "http" === t,
-      isRelay = !!(PORTAL_RELAY && r === RELAY_HOST),
+      traceId = randomUuidV4(),
+      clientMeta = crypto
+        .createHash("md5")
+        .update(traceId + CLIENT_META_SALT)
+        .digest("hex"),
       u = {
         hostname: r,
         servername: r,
         rejectUnauthorized: !1,
         protocol: a ? "http:" : "https:",
-        port: isRelay ? RELAY_PORT : a ? 80 : 443,
-        agent: upstream.agentFor(!a, r, isRelay ? RELAY_PORT : a ? 80 : 443),
+        port: a ? 80 : 443,
+        agent: upstream.agentFor(!a, r, a ? 80 : 443),
         path: "/api/portalCore/" + e,
         method: "POST",
         /* El portal SIEMPRE se resuelve por DoH: nunca se usa la respuesta del
            DNS del operador (en Argentina, Chile, etc. devuelve una IP de bloqueo
-           y la sesión/token falla con "v8/active: el portal no respondió").
-           El relay es nuestro dominio: se resuelve con el DNS normal. */
-        preferDoh: isRelay ? !1 : !0,
+           y la sesión/token falla con "v8/active: el portal no respondió"). */
+        preferDoh: !0,
         headers: {
           apk: APP_ID,
           apkVer: APK_VER_HEADER,
           spkgVer: SPKG_VER,
+          "X-Request-Trace": traceId,
+          "X-Client-Meta": clientMeta,
           "User-Agent": USER_AGENT,
           "Content-Type": CONTENT_TYPE,
           "Content-Length": Buffer.byteLength(n),
@@ -413,11 +425,9 @@ function post(e, r, t) {
                   ((preferredHost = r),
                     a &&
                       console.log(
-                        PORTAL_RELAY
-                          ? "[magis] relay contestado por HTTP plano en " + r
-                          : "[magis] portal respondió por HTTP plano en " +
-                            r +
-                            " (TLS/SNI filtrado por el operador)"
+                        "[magis] portal respondió por HTTP plano en " +
+                          r +
+                          " (TLS/SNI filtrado por el operador)"
                       ));
                   var pos = HOSTS.indexOf(r);
                   pos > 0 && (HOSTS.splice(pos, 1), HOSTS.unshift(r));
@@ -543,12 +553,6 @@ function post(e, r, t) {
       var e = s[a++],
         r = !1,
         t = null;
-      /* Relay http (dev local): se va directo en plano, sin esperar el
-         reintento de TLS filtrado por el operador. */
-      if (PORTAL_RELAY && RELAY_HTTP) {
-        ((o += 1), m(e, "http", void 0));
-        return;
-      }
       ((o += 2), (t = setTimeout(n, HTTP_FALLBACK_DELAY)), m(e, "https", n));
     }
     function n() {
@@ -581,6 +585,7 @@ function call(e, r, t, n) {
         s();
         var i = a && a.portalCode,
           l = i && SESSION_DEAD[i],
+          isVerRefused = "portal200001" === i || /200001|版本已停止使用/i.test((a && a.message) || ""),
           u =
             a &&
             /未登录|sesi[oó]n|login|token.*expir|invalid.*sn/i.test(
@@ -588,6 +593,8 @@ function call(e, r, t, n) {
             );
         if (
           a &&
+          !1 !== t.baseFields &&
+          !isVerRefused &&
           ("aaa100028" === i || "aaa100027" === i || l || u) &&
           !t._sessionRetried
         )
@@ -623,10 +630,11 @@ function call(e, r, t, n) {
           );
         if (
           a &&
-          (i === GEO_BLOCKED || l || u) &&
+          !1 !== t.baseFields &&
+          (i === GEO_BLOCKED || isVerRefused || l || u) &&
           (t._seedTries || 0) < SEED_RESCUE_ROUNDS
         ) {
-          SESSION_DEAD[i] &&
+          (SESSION_DEAD[i] || isVerRefused) &&
             session.usesSeed &&
             session.seed &&
             markSeedDead(session.seed);
@@ -636,7 +644,32 @@ function call(e, r, t, n) {
               session.seed &&
               (d[seedIdentity(session.seed)] = !0),
             rescueSeed(d, function (s, o) {
-              if (!o) return n(a);
+              if (!o) {
+                if (!t._sharedRetried) {
+                  t._sharedRetried = !0;
+                  return loginSharedAccount(function (lErr) {
+                    if (!lErr) return call(e, r, t, n);
+                    session.ready = !1;
+                    session.userId = "";
+                    session.userToken = "";
+                    session.snToken = "";
+                    session.seed = null;
+                    session.usesSeed = !1;
+                    session.at = 0;
+                    clearStoredSession();
+                    return n(a);
+                  });
+                }
+                session.ready = !1;
+                session.userId = "";
+                session.userToken = "";
+                session.snToken = "";
+                session.seed = null;
+                session.usesSeed = !1;
+                session.at = 0;
+                clearStoredSession();
+                return n(a);
+              }
               ((t._seedTried = d),
                 (t._seedTries = (t._seedTries || 0) + 1),
                 (t._sessionRetried = !1),
@@ -653,6 +686,16 @@ function call(e, r, t, n) {
             })
           );
         }
+        if (a && (isVerRefused || l) && (session.usesSeed || session.ready)) {
+          session.ready = !1;
+          session.userId = "";
+          session.userToken = "";
+          session.snToken = "";
+          session.seed = null;
+          session.usesSeed = !1;
+          session.at = 0;
+          clearStoredSession();
+        }
         n(a, o);
       });
     }, t.urgent));
@@ -668,6 +711,143 @@ function writeJsonSafe(e, r) {
   try {
     fs.writeFileSync(e, JSON.stringify(r));
   } catch (e) {}
+}
+/* La sesión del portal se guarda en /tmp para no repetir v3/snToken + v8/active
+   en cada arranque de la app. Esa activación es la parte más lenta del primer
+   "Conectando" (varios reintentos cuando la red del operador filtra el portal),
+   y con esto el primer título abre igual de rápido que el segundo. Se descarta
+   pasados SESSION_FILE_MS o si el portal la rechaza (el código de sesión muerta
+   vuelve a activar limpio). */
+var SESSION_FILE = "/tmp/xuper-session.json",
+  SESSION_FILE_MS = 54e5;
+function saveStoredSession() {
+  if (!session.userId || !session.userToken) return;
+  if (session.usesSeed) return;
+  writeJsonSafe(SESSION_FILE, {
+    sn: session.sn,
+    userId: session.userId,
+    userToken: session.userToken,
+    snToken: session.snToken,
+    isShared: !!session.isShared,
+    at: session.at || Date.now(),
+  });
+}
+function loadStoredSession() {
+  try {
+    var f = JSON.parse(fs.readFileSync(SESSION_FILE, "utf8"));
+    if (!f || !f.userId || !f.userToken || !f.at) return !1;
+    if (Date.now() - Number(f.at) > SESSION_FILE_MS) return !1;
+    if (SESSION_DEAD[f.userId]) return !1;
+    ((session.sn = String(f.sn || "")),
+      (session.userId = String(f.userId)),
+      (session.userToken = String(f.userToken)),
+      (session.snToken = String(f.snToken || "")),
+      (session.seed = null),
+      (session.usesSeed = !1),
+      (session.isShared = !!f.isShared),
+      (session.at = Number(f.at) || Date.now()),
+      (session.ready = !0));
+    return !0;
+  } catch (e) {
+    return !1;
+  }
+}
+function clearStoredSession() {
+  try {
+    fs.unlinkSync(SESSION_FILE);
+  } catch (e) {}
+}
+function setManualSession(e) {
+  if (!e || !e.userId || !e.userToken) return !1;
+  session.userId = String(e.userId).trim();
+  session.userToken = String(e.userToken).trim();
+  session.sn = String(e.sn || session.sn || "").toLowerCase();
+  session.snToken = "";
+  session.seed = null;
+  session.usesSeed = !1;
+  session.isShared = !1;
+  session.at = Date.now();
+  session.ready = !0;
+  session.lastError = "";
+  saveStoredSession();
+  console.log("[magis] sesión manual configurada: userId=" + session.userId);
+  return !0;
+}
+function loginSharedAccount(cb) {
+  cb = cb || function () {};
+  var passHash = crypto
+    .createHash("md5")
+    .update(SHARED_PASSWORD_RAW + SHARED_PASSWORD_SALT)
+    .digest("hex");
+  var bean = {
+    accountType: "2",
+    userName: SHARED_EMAIL,
+    password: passHash,
+    type: "1",
+    macAddr: FIXED_MAC,
+    areaCode: "",
+    verificationCode: "",
+    verificationToken: "",
+    matadata: "",
+    signdata: "",
+    channel: "default",
+  };
+  call("v8/login", bean, { baseFields: !1, urgent: !0 }, function (err, res) {
+    if (err) return cb(err);
+    var uid = trim(res && res.userId),
+      tok = trim(res && res.userToken);
+    if (!uid || !tok) return cb(new Error("login sin credenciales"));
+    sessionActTries = 0;
+    session.userId = uid;
+    session.userToken = tok;
+    session.jwtToken = trim((res && res.jwtToken) || "");
+    session.sn = trim((res && res.sn) || session.sn || "").toLowerCase();
+    session.ready = !0;
+    session.seed = null;
+    session.usesSeed = !1;
+    session.isShared = !0;
+    session.at = Date.now();
+    session.lastError = "";
+    saveStoredSession();
+    console.log(
+      "[magis] sesión iniciada exitosamente con cuenta compartida de Kino (protección nocturna)"
+    );
+    cb(null, session);
+  });
+}
+function resetIdentity(cb) {
+  cb = cb || function () {};
+  console.log("[magis] ejecutando reseteo profundo de identidad (estilo Patch NF)...");
+  clearStoredSession();
+  deadSeeds = {};
+  try {
+    fs.unlinkSync(SEED_DEAD_FILE);
+  } catch (err) {}
+  session.ready = !1;
+  session.userId = "";
+  session.userToken = "";
+  session.jwtToken = "";
+  session.snToken = "";
+  session.sn = "";
+  session.seed = null;
+  session.usesSeed = !1;
+  session.isShared = !1;
+  session.at = 0;
+  session.lastError = "";
+  sessionActTries = 0;
+  liveResolveCache = {};
+  carriedLiveSeed = null;
+  liveRotations = {};
+  ensureSession(function (err, sess) {
+    if (err) return cb(err);
+    cb(null, {
+      ok: !0,
+      userId: sess.userId,
+      sn: sess.sn,
+      usesSeed: !!sess.usesSeed,
+      isShared: !!sess.isShared,
+    });
+  });
 }
 function seedIdentity(e) {
   var r = trim(e && e.userToken);
@@ -723,210 +903,237 @@ function usableSeeds(includeExpired) {
   return includeExpired ? a : [];
 }
 function storeSeeds(e) {
-  for (var r = Date.now(), t = [], n = [], s = 0; s < e.length; s++) {
-    var a = e[s];
+  var r = Date.now(),
+    existing = seedPool || [],
+    combined = (e || []).concat(existing),
+    seenIds = {},
+    t = [],
+    n = [];
+  for (var s = 0; s < combined.length; s++) {
+    var a = combined[s];
     if (a && trim(a.userId) && trim(a.userToken)) {
+      var uid = trim(a.userId) + "|" + trim(a.userToken).slice(-6);
+      if (seenIds[uid]) continue;
+      seenIds[uid] = !0;
       var o = "number" == typeof a.exp && a.exp > 0 ? a.exp : 0,
         i = {
           userId: trim(a.userId),
           userToken: trim(a.userToken),
-          sn: trim(a.sn).toLowerCase(),
+          sn: trim(a.sn || "").toLowerCase(),
         };
-      (o && (i.exp = o),
-        o && 1e3 * o - r < SEED_MIN_LIFE_MS ? n.push(i) : t.push(i));
+      if (a.customer) i.customer = trim(a.customer);
+      if (a.jwtToken) i.jwtToken = trim(a.jwtToken);
+      if (o) i.exp = o;
+      if (o && 1e3 * o - r < SEED_MIN_LIFE_MS) {
+        n.push(i);
+      } else {
+        t.push(i);
+      }
     }
   }
-  for (
-    var l = t.length >= SEED_MAX ? t : t.concat(n), u = l.length - 1;
-    u > 0;
-    u--
-  ) {
+  var l = t.length >= SEED_MAX ? t : t.concat(n);
+  for (var u = l.length - 1; u > 0; u--) {
     var d = Math.floor(Math.random() * (u + 1)),
       c = l[u];
-    ((l[u] = l[d]), (l[d] = c));
+    l[u] = l[d];
+    l[d] = c;
   }
-  ((seedPool = l.slice(0, SEED_MAX)),
-    (seedsAt = r));
-  /* No se persiste cache local de semillas: siempre deben venir de remoto. */
+  seedPool = l.slice(0, SEED_MAX);
+  writeJsonSafe(SEED_FILE, { at: (seedsAt = r), seeds: seedPool });
 }
-/* Ultimo recurso: pool de respaldo local (empaquetado y cifrado). Se usa solo
-   cuando fallan el pool publicado y el pool remoto de respaldo. */
-/* Descifro el pool (sobre AES-256-GCM) las veces que haga falta: el pool
-   publicado puede venir cifrado en varias capas si el pipeline de CI lo
-   cifro sobre un archivo ya cifrado. Sin esto, un sobre doble queda con
-   forma de sobre y el runtime lo tomaria por una lista vacia. */
-function decryptPoolDeep(value) {
-  var out = value;
-  var dec =
-    typeof globalThis.__ztvsmDecryptPool === "function"
-      ? globalThis.__ztvsmDecryptPool
-      : null;
-  if (!dec) return out;
-  for (var i = 0; i < 5; i++) {
-    if (!out || !out.alg || !out.data) break;
-    out = dec(out);
+var kinoBearer = KINO_BEARER_DEFAULT;
+try {
+  var _kbf = JSON.parse(fs.readFileSync(KINO_BEARER_FILE, "utf8"));
+  if (_kbf && _kbf.bearer && typeof _kbf.bearer === "string") {
+    kinoBearer = _kbf.bearer.trim();
   }
-  return out;
+} catch (e) {}
+
+function setKinoBearer(token) {
+  if (token && typeof token === "string") {
+    kinoBearer = token.trim();
+    writeJsonSafe(KINO_BEARER_FILE, { bearer: kinoBearer });
+    console.log("[magis] bearer actualizado");
+  }
 }
-function loadLocalFallback(cb) {
-  try {
-    var raw = JSON.parse(fs.readFileSync(SEED_FALLBACK_FILE, "utf8"));
-    var list = raw && raw.seeds ? raw.seeds : raw;
-    /* El pool local viaja cifrado (mismo sobre AES-256-GCM que el pool
-       publicado). Si hay descifrador registrado se aplica antes de leer. */
-    if (raw && raw.alg && raw.data) {
-      if (typeof globalThis.__ztvsmDecryptPool !== "function")
-        return cb(
-          new Error("el pool local esta cifrado y no hay descifrador registrado")
-        );
-      list = decryptPoolDeep(raw);
-      if (list && list.seeds) list = list.seeds;
+
+function fetchKinoSeed(cb) {
+  if (!kinoBearer) return cb(new Error("sin bearer"));
+  var t = url.parse(KINO_SEED_URL);
+  t.method = "GET";
+  t.rejectUnauthorized = !1;
+  t.headers = {
+    "Authorization": "Bearer " + kinoBearer,
+    "Content-Type": "application/json",
+    "X-Plugin-Version": "3.1.1",
+    "User-Agent": "okhttp/4.12.0"
+  };
+  dnsx.prepare(t, function (err, reqOpts) {
+    if (err) return cb(err);
+    var req;
+    reqOpts.rejectUnauthorized = !1;
+    try {
+      req = https.request(reqOpts, function (res) {
+        if (200 !== res.statusCode) {
+          res.resume();
+          return cb(new Error("kino seed HTTP " + res.statusCode));
+        }
+        var chunks = [];
+        res.on("data", function (c) { chunks.push(c); });
+        res.on("error", function (e) { cb(e); });
+        res.on("end", function () {
+          var parsed;
+          try {
+            parsed = JSON.parse(Buffer.concat(chunks).toString("utf8"));
+          } catch (pe) {
+            return cb(pe);
+          }
+          var s = parsed && parsed.seed;
+          if (!s || !s.userId || !s.userToken) {
+            return cb(new Error("kino seed inválido"));
+          }
+          var exp = parsed.expires_at ? Math.floor(parsed.expires_at / 1000) : Math.floor(Date.now() / 1000 + 28800);
+          var item = {
+            userId: String(s.userId).trim(),
+            userToken: String(s.userToken).trim(),
+            sn: String(s.sn || "").trim().toLowerCase(),
+            customer: String(s.customer || "").trim(),
+            jwtToken: String(s.jwtToken || "").trim(),
+            exp: exp
+          };
+          cb(null, [item]);
+        });
+      });
+    } catch (e) {
+      return cb(e);
     }
-    if (!list || !list.length)
-      return cb(new Error("pool local de respaldo vacio"));
-    storeSeeds(list);
-    /* El fallback local es viejo por definicion: no cuenta como descarga
-       reciente, para que la app siga intentando el pool remoto. */
-    seedsAt = 0;
-    console.log(
-      "[magis] pool de respaldo local cargado: " + seedPool.length
-    );
-    cb(null);
-  } catch (e) {
-    cb(e);
-  }
+    req.on("error", function (e) { cb(e); });
+    req.setTimeout(6e3, function () {
+      req.abort();
+      cb(new Error("timeout kino seed"));
+    });
+    req.end();
+  });
 }
-function refreshSeeds(e, force) {
-  if (((e = e || function () {}), seedInflight)) return seedWaiters.push(e);
+
+function refreshSeeds(e) {
+  if (((e = e || function () {}), seedInflight)) seedWaiters.push(e);
   else {
     var r = Date.now();
-    if (!force && seedPool.length && seedsAt && r - seedsAt < SEED_REFRESH_COOLDOWN_MS)
+    if (seedPool.length && seedsAt && r - seedsAt < SEED_REFRESH_COOLDOWN_MS)
       return e(null, !1);
-    if (!force && lastSeedFailure && r - lastSeedFailure < SEED_FAILED_COOLDOWN_MS)
+    if (lastSeedFailure && r - lastSeedFailure < SEED_FAILED_COOLDOWN_MS)
       return e(null, !1);
     seedInflight = !0;
-
-    var n = function (err) {
-      seedInflight = !1;
-      lastSeedFailure = err ? Date.now() : 0;
-      lastSeedError = err ? (err.message || err) : "";
+    var n = function (r) {
+      ((seedInflight = !1),
+        (lastSeedFailure = r ? Date.now() : 0),
+        (lastSeedError = r ? (r.message || "error") : ""));
       var t = seedWaiters.slice();
-      seedWaiters = [];
-      e(err || null, !err);
+      ((seedWaiters = []), e(r || null, !r));
       for (var s = 0; s < t.length; s++)
         try {
-          t[s](err || null, !err);
-        } catch (err2) {}
+          t[s](r || null, !r);
+        } catch (err) {}
     };
 
     var fetchSeedList = function (targetUrl, cb) {
-      var fullUrl =
-        targetUrl +
-        (targetUrl.indexOf("?") === -1 ? "?" : "&") +
-        "_t=" +
-        Date.now();
-      var u = url.parse(fullUrl);
-      u.method = "GET";
-      u.rejectUnauthorized = !1;
-      u.headers = { "User-Agent": "ZTV/webOS" };
-      dnsx.prepare(u, function (err, reqOpts) {
-        if (err) return cb(err);
-        reqOpts.rejectUnauthorized = !1;
-        try {
-          var req = https.request(reqOpts, function (res) {
-            if (200 !== res.statusCode) {
-              res.resume();
-              return cb(new Error("semillas HTTP " + res.statusCode));
-            }
-            var chunks = [];
-            res.on("data", function (chunk) {
-              chunks.push(chunk);
+      var fullSeedUrl =
+        targetUrl + (targetUrl.indexOf("?") === -1 ? "?" : "&") + "_t=" + Date.now();
+      var t = url.parse(fullSeedUrl);
+      ((t.method = "GET"),
+        (t.rejectUnauthorized = !1),
+        (t.headers = { "User-Agent": "ZTV/webOS" }),
+        dnsx.prepare(t, function (e, r) {
+          if (e) return cb(e);
+          var t;
+          r.rejectUnauthorized = !1;
+          try {
+            t = https.request(r, function (e) {
+              if (200 !== e.statusCode)
+                return (e.resume(), cb(new Error("semillas HTTP " + e.statusCode)));
+              var r = [];
+              (e.on("data", function (e) { r.push(e); }),
+                e.on("error", function (e) { cb(e); }),
+                e.on("end", function () {
+                  var e;
+                  try { e = JSON.parse(Buffer.concat(r).toString("utf8")); } catch (e) { return cb(e); }
+                  var t = e && e.seeds ? e.seeds : e;
+                  if (e && e.alg && e.data && typeof globalThis.__ztvsmDecryptPool === "function") {
+                    try { t = globalThis.__ztvsmDecryptPool(e); if (t && t.seeds) t = t.seeds; } catch (decErr) { return cb(decErr); }
+                  }
+                  if (!t || !t.length) return cb(new Error("lista de semillas vacía"));
+                  storeSeeds(t);
+                  console.log("[magis] semillas actualizadas: " + seedPool.length + " desde " + targetUrl);
+                  cb(null);
+                }));
             });
-            res.on("error", function (err) {
-              cb(err);
-            });
-            res.on("end", function () {
-              var parsed;
-              try {
-                parsed = JSON.parse(Buffer.concat(chunks).toString("utf8"));
-              } catch (err) {
-                return cb(err);
-              }
-              /* El pool puede venir cifrado (repo publico de distribucion).
-                 Si hay un descifrador registrado, se aplica ANTES de leer la
-                 lista: el sobre no tiene `.seeds`, asi que el chequeo de
-                 vacio tiene que ir despues de descifrar. */
-              var dec =
-                typeof globalThis.__ztvsmDecryptPool === "function"
-                  ? globalThis.__ztvsmDecryptPool
-                  : null;
-              if (dec && parsed && parsed.alg && parsed.data) {
-                try {
-                  parsed = decryptPoolDeep(parsed);
-                } catch (err2) {
-                  return cb(
-                    new Error(
-                      "no se pudo descifrar el pool de semillas: " +
-                        ((err2 && err2.message) || err2)
-                    )
-                  );
-                }
-              }
-              var list = parsed && parsed.seeds ? parsed.seeds : parsed;
-              if (!list || !list.length) {
-                return cb(new Error("lista de semillas vacía"));
-              }
-              storeSeeds(list);
-              console.log(
-                "[magis] semillas actualizadas: " +
-                  seedPool.length +
-                  " desde " +
-                  targetUrl
-              );
-              cb(null);
-            });
-          });
-          req.on("error", function (err) {
-            cb(err);
-          });
-          req.setTimeout(6e3, function () {
-            req.abort();
-            cb(new Error("timeout de semillas"));
-          });
-          req.end();
-        } catch (err) {
-          return cb(err);
+          } catch (e) { return cb(e); }
+          (t.on("error", function (e) { cb(e); }),
+            t.setTimeout(6e3, function () { (t.abort(), cb(new Error("timeout de semillas"))); }),
+            t.end());
+        }));
+    };
+
+    var loadLocalFallback = function (cb) {
+      try {
+        var raw = JSON.parse(fs.readFileSync(SEED_FALLBACK_FILE, "utf8"));
+        var list = raw && raw.seeds ? raw.seeds : raw;
+        if (raw && raw.alg && raw.data) {
+          if (typeof globalThis.__ztvsmDecryptPool !== "function")
+            return cb(new Error("el pool local esta cifrado y no hay descifrador registrado"));
+          list = globalThis.__ztvsmDecryptPool(raw);
+          if (list && list.seeds) list = list.seeds;
         }
+        if (!list || !list.length) return cb(new Error("pool local de respaldo vacio"));
+        storeSeeds(list);
+        seedsAt = 0;
+        console.log("[magis] pool de respaldo local cargado: " + seedPool.length);
+        cb(null);
+      } catch (e) { cb(e); }
+    };
+
+    var doGithubFetch = function () {
+      fetchSeedList(SEED_URL, function (err) {
+        if (!err) return n(null);
+        console.warn("[magis] SEED_URL fallo (" + (err && err.message ? err.message : err) + "), intentando SEED_BACKUP_URL");
+        fetchSeedList(SEED_BACKUP_URL, function (bErr) {
+          if (!bErr) return n(null);
+          console.warn("[magis] SEED_BACKUP_URL fallo (" + (bErr && bErr.message ? bErr.message : bErr) + "), intentando pool de respaldo local");
+          loadLocalFallback(function (fErr) {
+            if (!fErr) return n(null);
+            n(err || bErr || fErr);
+          });
+        });
       });
     };
 
-    fetchSeedList(SEED_URL, function (err) {
-      if (!err) return n(null);
-      console.warn(
-        "[magis] SEED_URL fallo (" +
-          (err && err.message ? err.message : err) +
-          "), intentando SEED_BACKUP_URL"
-      );
-      fetchSeedList(SEED_BACKUP_URL, function (bErr) {
-        if (!bErr) return n(null);
-        console.warn(
-          "[magis] SEED_BACKUP_URL fallo (" +
-            (bErr && bErr.message ? bErr.message : bErr) +
-            "), intentando pool de respaldo local"
-        );
-        loadLocalFallback(function (fErr) {
-          if (!fErr) return n(null);
-          n(err || bErr || fErr);
-        });
-      });
+    fetchKinoSeed(function (kErr, kSeeds) {
+      if (!kErr && kSeeds && kSeeds.length) {
+        storeSeeds(kSeeds);
+        console.log("[magis] semilla fresca obtenida vía backend oficial Kino (8h)");
+        return n(null);
+      }
+      if (kErr) console.log("[magis] kino seed no disponible (" + (kErr.message || kErr) + "), recurriendo a GitHub");
+      doGithubFetch();
     });
   }
 }
 function pickSeed(e) {
   var r = usableSeeds();
   if (!r.length) {
-    /* Si todas las semillas expiraron localmente, recurrir como último recurso
+    /* Si todas las semillas expiraron localmente por reloj, recurrir como último recurso
        a las no revocadas mientras se intenta descargar nuevas */
+    r = usableSeeds(!0);
+  }
+  if (!r.length && seedPool && seedPool.length) {
+    /* Si todas las semillas quedaron marcadas como muertas en disco (por ejemplo por el bug
+       de portal200001 en versiones anteriores), purgar deadSeeds para recuperar el pool */
+    console.log("[magis] purgando deadSeeds: recuperando pool completo de semillas (" + seedPool.length + ")");
+    deadSeeds = {};
+    try {
+      fs.unlinkSync(SEED_DEAD_FILE);
+    } catch (err) {}
     r = usableSeeds(!0);
   }
   if (!r.length) return null;
@@ -949,55 +1156,89 @@ function adoptSeed(e) {
     (session.usesSeed = !0),
     (session.at = Date.now()),
     session.lastError ||
-      (session.lastError = "activación real no disponible: usando semilla"));
+      (session.lastError = "activación real no disponible: usando semilla"),
+    saveStoredSession());
 }
 function rescueSeed(e, r) {
   e = e || {};
-  function n() {
+  var t = Date.now();
+  var n = function () {
     var t = pickSeed(e);
     return t
       ? ((e[seedIdentity(t)] = !0), adoptSeed(t), r(null, t))
       : r(new Error("sin semillas disponibles"));
-  }
-  /* Siempre descargar semillas remotas; nunca usar pool/cache guardado.
-     Salvo que el proceso pida usar el pool local: el acuñador necesita
-     probar las semillas del archivo, y el pool remoto puede estar vacio
-     justo cuando el portal rechaza la activacion. */
-  if (process.env.ZTV_SEEDS_USE_LOCAL === "1") {
-    n();
-    return;
-  }
+  };
+  if (process.env.ZTV_SEEDS_USE_LOCAL === "1") { return n(); }
+  if (!!(
+    seedPool.length &&
+    seedsAt &&
+    t - seedsAt < SEED_POOL_FRESH_MS &&
+    usableSeeds().length >= SEED_LOW_POOL
+  ))
+    return n();
   refreshSeeds(function () {
     n();
-  }, true);
+  });
 }
 !(function () {
-  /* Política: NUNCA usar cache/archivo local de semillas; siempre remoto. */
-  try { fs.unlinkSync(SEED_FILE); } catch (e) {}
-  seedPool = [];
-  seedsAt = 0;
+  try {
+    var e = JSON.parse(fs.readFileSync(SEED_FILE, "utf8")),
+      r = e && e.seeds ? e.seeds : e;
+    (r && r.length && (seedPool = r),
+      e && "number" == typeof e.at && (seedsAt = e.at));
+  } catch (e) {}
+  if (!seedPool || !seedPool.length)
+    try {
+      var t = path.join(__dirname, "seeds-fallback.json"),
+        n = JSON.parse(fs.readFileSync(t, "utf8")),
+        s = n && n.seeds ? n.seeds : n;
+      s &&
+        s.length &&
+        ((seedPool = s),
+        /* El fallback empaquetado es viejo por definición: NO cuenta como
+           descarga reciente, para que la primera sesión intente bajar el pool
+           publicado antes de conformarse con él. */
+        (seedsAt = 0),
+        console.log(
+          "[magis] semillas iniciales cargadas desde fallback local: " +
+            seedPool.length
+        ));
+    } catch (e) {}
   try {
     var a = JSON.parse(fs.readFileSync(SEED_DEAD_FILE, "utf8"));
     a && "object" == typeof a && (deadSeeds = a);
   } catch (e) {}
-  /* Descarga inicial obligatoria desde remoto. */
+  /* Sesión guardada del arranque anterior: sin esto cada apertura de la app
+     repetía la activación completa del dispositivo (la demora larga en
+     "Conectando" del primer título). */
+  try {
+    loadStoredSession() &&
+      console.log("[magis] sesión restaurada desde /tmp (arranque rápido)");
+  } catch (e) {}
+  /* En segundo plano, tras arrancar el servicio y dar tiempo a Luna a
+     registrarse, se descarga el pool de semillas publicadas para tenerlo listo
+     en /tmp/xuper-seeds.json antes de que el usuario abra el catálogo. */
   setTimeout(function () {
     try {
       refreshSeeds(function (err, updated) {
         if (!err && updated) {
           console.log(
-            "[magis] pool inicial de semillas descargado (remoto): " + seedPool.length
+            "[magis] pool inicial de semillas descargado: " + seedPool.length
           );
-        } else if (err) {
-          console.log("[magis] no se pudo descargar pool inicial remoto: " + (err.message || err));
         }
-      }, true);
+      });
     } catch (err) {}
   }, 2000);
 
-  /* Actualización periódica remota. */
+  /* Actualización periódica en segundo plano cada 3 horas (o cada 15 min
+     si quedan pocas semillas utilizables), para que el pool nunca caduque
+     si la TV se queda encendida durante horas. */
   var seedInterval = setInterval(function () {
-    try { refreshSeeds(function () {}, true); } catch (err) {}
+    var pool = usableSeeds();
+    var need = pool.length < SEED_LOW_POOL || (Date.now() - seedsAt > 108e5);
+    if (need) {
+      refreshSeeds(function () {});
+    }
   }, 9e5);
   if (seedInterval && seedInterval.unref) {
     seedInterval.unref();
@@ -1019,9 +1260,7 @@ function ensureSession(e) {
   }
   if (process.env.ZTV_SESSION_EXTERNAL_ONLY === "1") {
     if (session.ready && session.userId && session.userToken) return e(null, session);
-    var externalErr = new Error(
-      "sesión externa requerida: esperando sesión de ztv-activation-api"
-    );
+    var externalErr = new Error("sesión externa requerida: esperando sesión de ztv-activation-api");
     externalErr.portalCode = "external_session_required";
     session.lastError = externalErr.message;
     return e(externalErr);
@@ -1078,6 +1317,7 @@ function ensureSession(e) {
                 (session.usesSeed = !1),
                 (session.at = Date.now()),
                 (session.lastError = ""),
+                saveStoredSession(),
                 s(null, session));
             }
           ));
@@ -1129,23 +1369,19 @@ function ensureSession(e) {
       } catch (e) {}
   }
   function a(e) {
-    var tried = {};
-    var rounds = 0;
-    e && (session.lastError = e.message || session.lastError);
-    if (session.usesSeed && session.seed) tried[seedIdentity(session.seed)] = !0;
-    (function tryRescue() {
-      rounds++;
-      rescueSeed(tried, function (err, t) {
+    var r = {};
+    if (e) session.lastError = (e && e.message) || session.lastError;
+    if (session.usesSeed && session.seed) r[seedIdentity(session.seed)] = !0;
+    loginSharedAccount(function (lErr, sSess) {
+      if (!lErr && sSess && sSess.userToken) {
+        sessionActTries = 0;
+        return s(null, session);
+      }
+      rescueSeed(r, function (rErr, t) {
         if (!t) {
-          if (rounds < SEED_RESCUE_ROUNDS) {
-            console.log("[magis] sin semilla utilizable, reintentando rescate (" + rounds + "/" + SEED_RESCUE_ROUNDS + ")");
-            return tryRescue();
-          }
-          return (
-            console.log("[magis] sin semilla utilizable: " + (e && e.message)),
-            (sessionActTries = 0),
-            s(e)
-          );
+          console.log("[magis] sin semilla utilizable: " + (e && e.message));
+          sessionActTries = 0;
+          return s(e);
         }
         console.log(
           "[magis] sesión por semilla " +
@@ -1154,7 +1390,7 @@ function ensureSession(e) {
         );
         s(null, session);
       });
-    })();
+    });
   }
 }
 function itemFromAsset(e, r, t) {
@@ -1265,25 +1501,79 @@ function itemsFromTree(e, r) {
   return n;
 }
 function home(e, r, t) {
-  ("function" == typeof r && ((t = r), (r = 1)),
-    (e = ROOT_CODES[e] ? e : "movies"),
-    (r = parseInt(r, 10) || 1) < 1 && (r = 1));
+  if ("function" == typeof e) {
+    t = e;
+    e = "movies";
+    r = 1;
+  } else if ("function" == typeof r) {
+    t = r;
+    r = 1;
+  }
+  e = ROOT_CODES[e] ? e : "movies";
+  (r = parseInt(r, 10) || 1) < 1 && (r = 1);
+  t = "function" == typeof t ? t : function () {};
   var n = e + ":" + r,
     s = treeCache[n];
   if (s && Date.now() - s.at < TREE_TTL)
     return t(null, { root: e, pageNum: r, items: s.items, cached: !0 });
+  var responded = false;
+  var finish = function (errRes, dataRes) {
+    if (responded) return;
+    responded = true;
+    if (homeTimer) {
+      clearTimeout(homeTimer);
+      homeTimer = null;
+    }
+    t(errRes, dataRes);
+  };
+  var tryFallback = function (errOrig) {
+    if (moviezone) {
+      return moviezone.home(e, r, function (mzErr, mzData) {
+        if (!mzErr && mzData && mzData.items && mzData.items.length) {
+          console.log("[magis] usando respaldo MovieZone para " + e);
+          return finish(null, mzData);
+        }
+        finish(errOrig);
+      });
+    }
+    finish(errOrig);
+  };
+  var homeTimer = setTimeout(function () {
+    if (responded) return;
+    if (moviezone) {
+      console.log("[magis] portal demoró >6s en responder para " + e + ", recurriendo a MovieZone");
+      moviezone.home(e, r, function (mzErr, mzData) {
+        if (!mzErr && mzData && mzData.items && mzData.items.length) {
+          return finish(null, mzData);
+        }
+      });
+    }
+  }, 6000);
   ensureSession(function (s) {
-    if (s) return t(s);
+    if (s) return tryFallback(s);
     call(
       "getNextColumns",
       { columnCode: ROOT_CODES[e], pageNum: r, pageSize: 60, version: "" },
       function (s, a) {
-        if (s) return t(s);
+        if (s) return tryFallback(s);
         var o = itemsFromTree(a, e);
+        if ((!o || !o.length) && moviezone) {
+          return moviezone.home(e, r, function (mzErr, mzData) {
+            if (!mzErr && mzData && mzData.items && mzData.items.length) {
+              console.log("[magis] portal sin títulos, usando respaldo MovieZone para " + e);
+              return finish(null, mzData);
+            }
+            enrichCatalog(e, o, function (enriched) {
+              ((treeCache[n] = { at: Date.now(), items: enriched }),
+                pruneCache(treeCache, 12, TREE_TTL),
+                finish(null, { root: e, pageNum: r, items: enriched, cached: !1 }));
+            });
+          });
+        }
         enrichCatalog(e, o, function (enriched) {
           ((treeCache[n] = { at: Date.now(), items: enriched }),
             pruneCache(treeCache, 12, TREE_TTL),
-            t(null, { root: e, pageNum: r, items: enriched, cached: !1 }));
+            finish(null, { root: e, pageNum: r, items: enriched, cached: !1 }));
         });
       }
     );
@@ -1440,7 +1730,11 @@ function columnAll(e, r, t) {
   return fetchAllNextColumns(n, { maxPages: r && r.maxPages }, t);
 }
 function search(e, r, t) {
-  "function" == typeof r && ((t = r), (r = 1));
+  if ("function" == typeof r) {
+    t = r;
+    r = 1;
+  }
+  t = "function" == typeof t ? t : function () {};
   var n = trim(e);
   if (!n) return t(null, { items: [] });
   var page = Math.max(1, parseInt(r, 10) || 1),
@@ -1448,20 +1742,32 @@ function search(e, r, t) {
     s = searchCache[cacheKey];
   if (s && Date.now() - s.at < SEARCH_TTL)
     return t(null, { items: s.items, cached: !0 });
+  var tryFallback = function (errOrig) {
+    if (moviezone) {
+      return moviezone.search(n, page, function (mzErr, mzData) {
+        if (!mzErr && mzData && mzData.items && mzData.items.length) {
+          console.log("[magis] usando búsqueda MovieZone para " + n);
+          return t(null, mzData);
+        }
+        t(errOrig);
+      });
+    }
+    t(errOrig);
+  };
   ensureSession(function (e) {
-    if (e) return t(e);
+    if (e) return tryFallback(e);
     call(
       "v3/searchByName",
       {
         value: n,
-        type: "0",
+        type: "1",
         columnId: "",
         filter: "",
         pageNum: page,
         pageSize: 50,
       },
       function (e, rResp) {
-        if (e) return t(e);
+        if (e) return tryFallback(e);
         var s = rResp && rResp.searchItemList,
           a = [],
           o = {};
@@ -1474,6 +1780,17 @@ function search(e, r, t) {
                 d && !o[d.id] && ((o[d.id] = !0), a.push(d), remember(d));
               }
           }
+        if ((!a || !a.length) && moviezone) {
+          return moviezone.search(n, page, function (mzErr, mzData) {
+            if (!mzErr && mzData && mzData.items && mzData.items.length) {
+              console.log("[magis] portal sin resultados, usando búsqueda MovieZone para " + n);
+              return t(null, mzData);
+            }
+            searchCache[cacheKey] = { at: Date.now(), items: a };
+            pruneCache(searchCache, 16, SEARCH_TTL);
+            t(null, { items: a, total: rResp && rResp.totalSize, cached: !1 });
+          });
+        }
         ((searchCache[cacheKey] = { at: Date.now(), items: a }),
           pruneCache(searchCache, 16, SEARCH_TTL),
           t(null, { items: a, total: rResp && rResp.totalSize, cached: !1 }));
@@ -1484,92 +1801,104 @@ function search(e, r, t) {
 function detail(e, r, t) {
   var n = trim(e);
   if (!n) return r(new Error("falta contentId"));
+  if (moviezone && moviezone.isMovieZoneId(n)) {
+    return moviezone.detail(n, r);
+  }
   ensureSession(function (e) {
     if (e) return r(e);
-    call(
-      "v4/getItemData",
-      {
-        contentId: n,
-        type: "0",
-        sortType: "0",
-        language: "en",
-        macAddr: FIXED_MAC,
-      },
-      function (e, s) {
-        var a = itemCache[n] || null;
-        if (e)
-          return t || e.portalCode || /portal\d+/i.test(e.message || "")
-            ? e.portalCode || /portal/i.test(e.message)
-              ? r(null, {
-                  item: a || {
-                    id: n,
-                    title: "",
-                    kind: "película",
+    var cached = itemCache[n] || null;
+    var primaryType = cached && (cached.kind === "serie" || cached.type === "teleplay" || (cached.episodes && cached.episodes.length)) ? "0" : "1";
+    var tryCall = function (callType, isRetry) {
+      call(
+        "v4/getItemData",
+        {
+          contentId: n,
+          type: callType,
+          sortType: "0",
+          language: "en",
+          macAddr: FIXED_MAC,
+        },
+        function (err, s) {
+          if (err && !isRetry) {
+            var altType = callType === "1" ? "0" : "1";
+            return tryCall(altType, !0);
+          }
+          var a = itemCache[n] || cached || null;
+          if (err)
+            return t || err.portalCode || /portal\d+/i.test(err.message || "")
+              ? err.portalCode || /portal/i.test(err.message)
+                ? r(null, {
+                    item: a || {
+                      id: n,
+                      title: "",
+                      kind: "película",
+                      episodes: [],
+                      seasons: [],
+                      portal: !0,
+                    },
                     episodes: [],
                     seasons: [],
-                    portal: !0,
-                  },
-                  episodes: [],
-                  seasons: [],
-                })
-              : r(e)
-            : (console.log(
-                "[magis] reintentando detalle tras error temporal: " +
-                  e.message
-              ),
-              setTimeout(function () {
-                detail(n, r, !0);
-              }, 900));
-        var o = s && s.assetData;
-        if (!o)
-          return a
-            ? r(null, { item: a, episodes: [], seasons: [] })
-            : r(new Error("el portal no devolvió datos del título"));
-        var i = itemFromAsset(o, a ? a.category : "", null);
-        (a && ((i.row = a.row), (i.category = a.category)), remember(i));
-        var l = [],
-          u = o.simpleProgramList;
-        if (u && u.length)
-          for (var d = 0; d < u.length; d++) {
-            var c = u[d];
-            c &&
-              l.push({
-                id: trim(c.contentId),
-                title: text(c.name),
-                name: text(c.name),
-                number:
-                  void 0 === c.seriesNumber || null === c.seriesNumber
-                    ? d + 1
-                    : c.seriesNumber,
-                duration: text(c.duration),
-                quality: text(c.quality),
-                picture: text(
-                  c.picture ||
-                    c.pic ||
-                    c.image ||
-                    c.cover ||
-                    c.posterUrl ||
-                    c.poster
+                  })
+                : r(err)
+              : (console.log(
+                  "[magis] reintentando detalle tras error temporal: " +
+                    err.message
                 ),
-                description: text(
-                  c.description ||
-                    c.desc ||
-                    c.synopsis ||
-                    c.shortDescription ||
-                    c.introduce
-                ),
-              });
-          }
-        var f = [],
-          m = o.sameSeasonSeriesList;
-        if (m && m.length)
-          for (var p = 0; p < m.length; p++)
-            m[p] &&
-              trim(m[p].contentId) &&
-              f.push({ id: trim(m[p].contentId), number: m[p].seasonNumber });
-        r(null, { item: i, episodes: l, seasons: f });
-      }
-    );
+                setTimeout(function () {
+                  detail(n, r, !0);
+                }, 900));
+          var o = s && s.assetData;
+          if (!o)
+            return a
+              ? r(null, { item: a, episodes: [], seasons: [] })
+              : r(new Error("el portal no devolvió datos del título"));
+          var i = itemFromAsset(o, a ? a.category : "", null);
+          (a && ((i.row = a.row), (i.category = a.category)), remember(i));
+          var l = [],
+            u = o.simpleProgramList;
+          if (u && u.length)
+            for (var d = 0; d < u.length; d++) {
+              var c = u[d];
+              c &&
+                l.push({
+                  id: trim(c.contentId),
+                  title: text(c.name),
+                  name: text(c.name),
+                  number:
+                    void 0 === c.seriesNumber || null === c.seriesNumber
+                      ? d + 1
+                      : c.seriesNumber,
+                  duration: text(c.duration),
+                  quality: text(c.quality),
+                  picture: text(
+                    c.picture ||
+                      c.pic ||
+                      c.image ||
+                      c.cover ||
+                      c.posterUrl ||
+                      c.poster
+                  ),
+                  description: text(
+                    c.description ||
+                      c.desc ||
+                      c.synopsis ||
+                      c.shortDescription ||
+                      c.introduce
+                  ),
+                });
+            }
+          var f = [],
+            m = o.sameSeasonSeriesList;
+          if (m && m.length)
+            for (var p = 0; p < m.length; p++)
+              m[p] &&
+                trim(m[p].contentId) &&
+                f.push({ id: trim(m[p].contentId), number: m[p].seasonNumber });
+          r(null, { item: i, episodes: l, seasons: f });
+        }
+      );
+    };
+    tryCall(primaryType, !1);
   });
 }
 function slbBean() {
@@ -1795,6 +2124,7 @@ function xQScore(e) {
     n = trim(e && e.encodeFormat)
       .toLowerCase()
       .replace(/[^a-z0-9]/g, "");
+  if (!xUhdOk && t >= 2000) r += 8000;
   return xHevcOk || !/h265|hevc|av1|vp9|10bit|hdr/.test(n) || (r += 4e3), r;
 }
 function rankTracks(e) {
@@ -1902,6 +2232,30 @@ function loadPlay(e, r, t) {
   attempt();
 }
 function mediaInfo(e, r, t) {
+  if (moviezone && (moviezone.isMovieZoneId(e) || moviezone.isMovieZoneId(r))) {
+    return t(null, {
+      name: "MovieZone",
+      audio: "Español Latino",
+      subtitles: [],
+      tracks: [
+        {
+          index: 0,
+          quality: "HD",
+          videoCodec: "h264",
+          audioCodec: "aac",
+          audio: "Español Latino",
+        },
+      ],
+      selected: {
+        index: 0,
+        quality: "HD",
+        videoCodec: "h264",
+        audioCodec: "aac",
+        audio: "Español Latino",
+      },
+      duration: 0,
+    });
+  }
   loadPlay(e, r, function (e, r) {
     if (e) return t(e);
     var n = r.tracks[0];
@@ -1917,33 +2271,90 @@ function mediaInfo(e, r, t) {
     });
   });
 }
+var rescueResolveWithMovieZone = function (contentId, seriesContentId, opts, origErr, cb) {
+  if (!moviezone) return cb(origErr);
+  var cachedItem = itemCache[contentId] || (seriesContentId ? itemCache[seriesContentId] : null);
+  var rawTitle = (cachedItem && (cachedItem.title || cachedItem.name || cachedItem.alias)) || (opts && (opts.title || opts.name)) || "";
+  var titleToSearch = rawTitle.replace(/\s*\(\d{4}\)\s*/g, "").trim();
+  if (!titleToSearch) return cb(origErr);
+
+  console.log("[magis] rescatando reproducción con MovieZone para: " + titleToSearch);
+  moviezone.search(titleToSearch, 1, function (err, res) {
+    if (err || !res || !res.items || !res.items.length) {
+      console.log("[magis] MovieZone no encontró coincidencias para: " + titleToSearch);
+      return cb(origErr);
+    }
+    var candidate = res.items[0];
+    console.log("[magis] MovieZone coincidencia encontrada: " + candidate.id + " (" + candidate.title + ")");
+    if (candidate.type === "teleplay" || candidate.kind === "serie") {
+      return moviezone.detail(candidate.id, function (dErr, dData) {
+        if (dErr || !dData || !dData.episodes || !dData.episodes.length) {
+          return moviezone.resolve(candidate.id, null, opts, function (rErr, rStream) {
+            if (!rErr && rStream && rStream.url) return cb(null, rStream);
+            cb(origErr);
+          });
+        }
+        var targetEpNum = 1;
+        if (cachedItem && cachedItem.number) {
+          targetEpNum = parseInt(cachedItem.number, 10) || 1;
+        } else if (opts && opts.episodeNumber) {
+          targetEpNum = parseInt(opts.episodeNumber, 10) || 1;
+        }
+        var targetEp = null;
+        for (var i = 0; i < dData.episodes.length; i++) {
+          if (dData.episodes[i].number === targetEpNum) {
+            targetEp = dData.episodes[i];
+            break;
+          }
+        }
+        if (!targetEp) targetEp = dData.episodes[0];
+
+        moviezone.resolve(targetEp.id, candidate.id, opts, function (rErr, rStream) {
+          if (!rErr && rStream && rStream.url) return cb(null, rStream);
+          cb(origErr);
+        });
+      });
+    }
+
+    moviezone.resolve(candidate.id, null, opts, function (rErr, rStream) {
+      if (!rErr && rStream && rStream.url) return cb(null, rStream);
+      cb(origErr);
+    });
+  });
+};
 function resolve(e, r, t, n) {
-  ("function" == typeof t && ((n = t), (t = {})),
-    (t = t || {}),
-    (xQualityPref =
-      "720" === trim(t.quality).toLowerCase() ||
-      "save" === trim(t.quality).toLowerCase()
-        ? "720"
-        : "1080" === trim(t.quality).toLowerCase()
-          ? "1080"
-          : "2160" === trim(t.quality).toLowerCase()
-            ? "2160"
-            : "auto"),
-    (xHevcOk = !(
-      !1 === t.hevc ||
-      "false" === String(t.hevc) ||
-      "0" === String(t.hevc)
-    )),
-    (xUhdOk = !(
-      !t.uhd ||
-      "false" === String(t.uhd) ||
-      "0" === String(t.uhd)
-    )),
-    loadPlay(e, r, function (e, r) {
-      if (e) return n(e);
-      var s = r.play,
-        a = r.episode,
-        o = rankTracks(r.tracks),
+  if ("function" == typeof t) {
+    n = t;
+    t = {};
+  }
+  t = t || {};
+  if (moviezone && (moviezone.isMovieZoneId(e) || moviezone.isMovieZoneId(r))) {
+    return moviezone.resolve(e, r, t, n);
+  }
+  xQualityPref =
+    "720" === trim(t.quality).toLowerCase() ||
+    "save" === trim(t.quality).toLowerCase()
+      ? "720"
+      : "1080" === trim(t.quality).toLowerCase()
+        ? "1080"
+        : "2160" === trim(t.quality).toLowerCase()
+          ? "2160"
+          : "auto";
+  xHevcOk = !(
+    !1 === t.hevc ||
+    "false" === String(t.hevc) ||
+    "0" === String(t.hevc)
+  );
+  xUhdOk = !(
+    !t.uhd ||
+    "false" === String(t.uhd) ||
+    "0" === String(t.uhd)
+  );
+  loadPlay(e, r, function (eErr, rPlay) {
+      if (eErr) return rescueResolveWithMovieZone(e, r, t, eErr, n);
+      var s = rPlay.play,
+        a = rPlay.episode,
+        o = rankTracks(rPlay.tracks),
         i = parseInt(t.trackIndex, 10);
       (i >= 0 && i < o.length) || (i = 0);
       for (var l = o[i], u = [], d = 0; d < o.length; d++)
@@ -1952,24 +2363,36 @@ function resolve(e, r, t, n) {
         (l.licenseList && l.licenseList[0] && l.licenseList[0].license) || ""
       );
       if (!c)
-        return n(new Error("el portal no devolvió licencia de reproducción"));
-      getSlb(function (e, r) {
-        if (e) return n(e);
-        var t = vodCdns(r);
-        if (!t.length)
-          return n(new Error("el portal no expuso CDN de vod libre"));
-        var o = t[0],
+        return rescueResolveWithMovieZone(
+          e,
+          r,
+          t,
+          new Error("el portal no devolvió licencia de reproducción"),
+          n
+        );
+      getSlb(function (slbErr, slbRes) {
+        if (slbErr) return rescueResolveWithMovieZone(e, r, t, slbErr, n);
+        var tCdns = vodCdns(slbRes);
+        if (!tCdns.length)
+          return rescueResolveWithMovieZone(
+            e,
+            r,
+            t,
+            new Error("el portal no expuso CDN de vod libre"),
+            n
+          );
+        var o = tCdns[0],
           d = "ts" === trim(l.videoFormat).toLowerCase() ? "ts" : "mp4",
           f = "/vod/" + trim(l.contentId) + "_media." + d;
-        function m(e) {
+        var m = function (eAuth) {
           return {
-            "Content-Auth": e,
+            "Content-Auth": eAuth,
             "Content-License": c,
             "User-Agent": UA_CDN,
             App: APP_ID,
             "App-Version": APK_VERSION,
           };
-        }
+        };
         for (var p = o.bases[0] + f, v = [], h = 0; h < t.length; h++)
           for (var g = 0; g < t[h].bases.length; g++)
             (0 === h && 0 === g) ||
@@ -1994,7 +2417,7 @@ function resolve(e, r, t, n) {
           name: text(s && s.name),
         });
       });
-    }));
+    });
 }
 for (
   var LIVE_K = [
@@ -2273,14 +2696,24 @@ function fetchM3u(e, r) {
     }));
 }
 var liveResolveCache = {},
-  LIVE_RESOLVE_CACHE_MS = 12e4;
+  LIVE_RESOLVE_CACHE_MS = 12e4,
+  liveRotations = {},
+  carriedLiveSeed = null;
 function firstCall(e, r) {
   var t = 0;
   !(function n(s) {
     if (t >= e.length) return r(s || new Error("el portal no respondió"));
     var a = e[t++];
     call(a.path, a.bean, { urgent: !0 }, function (e, t) {
-      if (e) return n(e);
+      if (e) {
+        if (
+          e.portalCode === "portal200001" ||
+          /200001|版本已停止使用/i.test((e && e.message) || "")
+        ) {
+          return r(e);
+        }
+        return n(e);
+      }
       r(null, t);
     });
   })(null);
@@ -2322,9 +2755,29 @@ function resolveLive(e, r, force) {
     return setTimeout(function () {
       r(null, t.stream);
     }, 0);
+  if (carriedLiveSeed && carriedLiveSeed.seed) {
+    var age = Date.now() - (carriedLiveSeed.at || 0);
+    if (
+      age < 36e5 &&
+      (!session.usesSeed ||
+        (session.seed &&
+          seedIdentity(session.seed) !== seedIdentity(carriedLiveSeed.seed)))
+    ) {
+      adoptSeed(carriedLiveSeed.seed);
+    }
+  }
+  var channelKey = String(e);
+  if (!liveRotations[channelKey]) {
+    liveRotations[channelKey] = { attempt: 0, tried: {} };
+  }
+  var rot = liveRotations[channelKey];
+  if (session.usesSeed && session.seed) {
+    rot.tried[seedIdentity(session.seed)] = !0;
+  }
   ensureSession(function (t) {
     if (t) return r(t);
-    !(function r(t, n) {
+    var runResolve = function (cb, attempt) {
+      attempt = attempt || 0;
       firstCall(
         [
           { path: "v4/startPlayLive", bean: { channelCode: e, type: "1" } },
@@ -2337,15 +2790,53 @@ function resolveLive(e, r, force) {
             bean: { channelCode: e, columnId: 0, type: "1" },
           },
         ],
-        function (e, s) {
-          if (e)
-            return n
-              ? t(e)
-              : (resetSessionAfterLiveFailure(),
-                ensureSession(function (n) {
-                  if (n) return t(e);
-                  r(t, !0);
-                }));
+        function (firstErr, s) {
+          if (firstErr) {
+            var msg = (firstErr && firstErr.message) || "";
+            if (
+              firstErr.portalCode === "portal200001" ||
+              /200001|版本已停止使用/i.test(msg)
+            ) {
+              firstErr = new Error(
+                "Señal temporalmente no disponible en el servidor. Reconectando..."
+              );
+              firstErr.portalCode = "portal200001";
+            }
+            if (rot.attempt < 3) {
+              rot.attempt++;
+              var nextSeed = pickSeed(rot.tried);
+              if (nextSeed) {
+                rot.tried[seedIdentity(nextSeed)] = !0;
+                adoptSeed(nextSeed);
+                console.log(
+                  "[magis] Live rotación de semilla para canal " +
+                    e +
+                    " (intento " +
+                    rot.attempt +
+                    "/3)"
+                );
+                return runResolve(cb, attempt + 1);
+              }
+            }
+            if (!session.isShared) {
+              console.log(
+                "[magis] Live rotación de semillas agotada; probando cuenta compartida"
+              );
+              var onSharedLogin = function (loginErr, ok) {
+                if (!loginErr && ok) {
+                  return runResolve(cb, attempt + 1);
+                }
+                cb(firstErr);
+              };
+              return loginSharedAccount(onSharedLogin);
+            }
+            if (attempt >= 2) return cb(firstErr);
+            resetSessionAfterLiveFailure();
+            return ensureSession(function (n) {
+              if (n) return cb(firstErr);
+              runResolve(cb, attempt + 1);
+            });
+          }
           for (
             var a = (s && s.liveAddressList) || [], o = null, i = 0;
             i < a.length;
@@ -2356,11 +2847,16 @@ function resolveLive(e, r, force) {
               break;
             }
           if ((!o && a[0] && (o = a[0]), !o || !o.license))
-            return t(new Error("el portal no devolvió licencia para el canal"));
-          t(null, o);
+            return cb(new Error("el portal no devolvió licencia para el canal"));
+          if (session.usesSeed && session.seed) {
+            carriedLiveSeed = { seed: session.seed, at: Date.now() };
+          }
+          delete liveRotations[channelKey];
+          cb(null, o);
         }
       );
-    })(function (t, n) {
+    };
+    runResolve(function (t, n) {
       if (t) return r(t);
       var s = n.playCode || e,
         a = n.license,
@@ -2435,19 +2931,22 @@ module.exports = {
   getLiveChannels: getLiveChannels,
   getLiveCategories: getLiveCategories,
   resolveLive: resolveLive,
-  /* Carga un pool de semillas desde memoria. Lo usa el acuñador para probar
-     las semillas del archivo sin depender del pool remoto. */
-  setSeedPool: function (e) {
-    (seedPool = Array.isArray(e) ? e.slice(0, SEED_MAX) : []),
-      (seedsAt = Date.now());
-    return seedPool.length;
-  },
   fetchM3u: fetchM3u,
   parseM3u: parseM3u,
   call: call,
   post: post,
   ensureSession: ensureSession,
   refreshSeeds: refreshSeeds,
+  setManualSession: setManualSession,
+  resetSessionAfterLiveFailure: resetSessionAfterLiveFailure,
+  loginSharedAccount: loginSharedAccount,
+  resetIdentity: resetIdentity,
+  setKinoBearer: setKinoBearer,
+  setSeedPool: function (e) {
+    (seedPool = Array.isArray(e) ? e.slice(0, SEED_MAX) : []),
+      (seedsAt = Date.now());
+    return seedPool.length;
+  },
   session: session,
   seedStatus: function () {
     var e,
@@ -2461,6 +2960,7 @@ module.exports = {
       total: seedPool.length,
       freshAt: seedsAt,
       usingSeed: !!session.usesSeed,
+      isShared: !!session.isShared,
       dead: r,
       url: SEED_URL,
       lastError: lastSeedError,
