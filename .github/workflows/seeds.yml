@@ -124,4 +124,15 @@ jobs:
             exit 0
           fi
           git commit -m "seeds: pool $(date -u +%Y-%m-%dT%H:%MZ)"
-          git push origin HEAD:seeds
+          # Si otro publisher llego primero, no pisar: tomo su pool y salgo OK.
+          for attempt in 1 2 3; do
+            if git push origin HEAD:seeds; then
+              exit 0
+            fi
+            echo "push rechazado (intento $attempt); reviso si otro publisher ya refresco el pool"
+            git fetch origin seeds
+            git reset --hard origin/seeds
+            echo "otro publisher ya publico primero; salgo sin pisar"
+            exit 0
+          done
+          exit 0
