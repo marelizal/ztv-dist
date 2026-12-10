@@ -1,7 +1,7 @@
 {
-  "versionCode": 51,
-  "versionName": "1.4.43",
-  "apk": "https://raw.githubusercontent.com/marelizal/ztv-dist/main/releases/Z-1.4.43.apk",
-  "sha256": "d43be231bd3e8452f67039fbc517afc6a6a6463d61cb4a453baeb817ca305cd4",
-  "notes": "Si un canal en vivo ya no existe en el proveedor, la app lo reporta y se quita del listado. Ademas: sin sesion del portal, peliculas y series se ocultan (los canales siguen por Xtream)."
+  "versionCode": 52,
+  "versionName": "1.4.44",
+  "apk": "https://raw.githubusercontent.com/marelizal/ztv-dist/main/releases/Z-1.4.44.apk",
+  "sha256": "30815e93bd11836ee37aed25327fb54bc302c9d631293e3ad4afb8d2da5121da",
+  "notes": "Si un canal en vivo ya no existe, la app avisa 'se notificó al administrador' y salta al canal siguiente. Sin sesión del portal, películas y series se ocultan (los canales siguen por Xtream)."
 }
