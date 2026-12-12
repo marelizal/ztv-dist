@@ -89,7 +89,7 @@ jobs:
         if: steps.decide.outputs.needs_refresh == 'true'
         shell: bash
         env:
-          ZTV_SEED_SOURCES: "https://raw.githubusercontent.com/germanjh/data-sync/seeds/seeds.json https://raw.githubusercontent.com/rsanjuan87/xutv/seeds/seeds.json https://raw.githubusercontent.com/cristianco7/XUPER-HYDRA-PORT-WEBOS/seeds/seeds.json https://raw.githubusercontent.com/marelizal/ztv-dist/seeds/seeds.json"
+          ZTV_SEED_SOURCES: "https://raw.githubusercontent.com/rsanjuan87/xutv/seeds/seeds.json https://raw.githubusercontent.com/cristianco7/XUPER-HYDRA-PORT-WEBOS/seeds/seeds.json"
         run: |
           node tools/harvest-seeds.js --pool pool/seeds.json --out pool/seeds.json --concurrency 12 --timeout-ms 15000 --ttl-hours 8 --max 200 --soft-fail
 

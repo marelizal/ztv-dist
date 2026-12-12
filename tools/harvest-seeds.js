@@ -24,10 +24,10 @@ const TTL_HOURS = Math.max(1, parseFloat(arg("ttl-hours", "8")) || 8);
 const CHECK_ONLY = has("check-only");
 const SOFT_FAIL = has("soft-fail");
 
+// Dejo solo las fuentes externas que renuevan siempre (rsanjuan y Hydra).
+// Nuestro pool entra como candidata por --pool, no como fuente remota.
 const DEFAULT_SOURCES = [
-  "https://raw.githubusercontent.com/germanjh/data-sync/seeds/seeds.json",
   "https://raw.githubusercontent.com/rsanjuan87/xutv/seeds/seeds.json",
-  "https://raw.githubusercontent.com/marelizal/ztv-dist/seeds/seeds.json",
   "https://raw.githubusercontent.com/cristianco7/XUPER-HYDRA-PORT-WEBOS/seeds/seeds.json",
 ];
 
